@@ -6,6 +6,7 @@ const dbUrl = new URL(DATABASE_URL);
 const sslParam = dbUrl.searchParams.get("ssl");
 const sslMode =
   dbUrl.searchParams.get("ssl-mode") || dbUrl.searchParams.get("sslmode");
+const sslAccept = dbUrl.searchParams.get("sslaccept");
 
 let sslConfig;
 if (sslParam) {
@@ -14,6 +15,8 @@ if (sslParam) {
   } catch {
     sslConfig = sslParam === "false" ? false : { rejectUnauthorized: false };
   }
+} else if (sslAccept) {
+  sslConfig = { rejectUnauthorized: sslAccept === "strict" };
 } else if (sslMode && sslMode.toUpperCase() !== "DISABLED") {
   sslConfig = {
     rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED === "true",
