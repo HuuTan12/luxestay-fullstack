@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+ 
+// 1. BẢNG NGƯỜI DÙNG
+model NguoiDung {
+  id        Int        @id @default(autoincrement())
+  name      String     @db.VarChar(255)
+  email     String     @unique @db.VarChar(255)
+  password  String     @map("pass_word") @db.VarChar(255)
+  phone     String?    @db.VarChar(20)
+  birthday  String?    @map("birth_day") @db.VarChar(20)
+  gender    Boolean?
+  role      String     @default("USER") @db.VarChar(20)
+  avatar    String?    @db.VarChar(255)
+  datPhong  DatPhong[]
+  binhLuan  BinhLuan[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("NguoiDung")
+}
+
+// 2. BẢNG VỊ TRÍ
+model ViTri {
+  id        Int      @id @default(autoincrement())
+  tenViTri  String   @map("ten_vi_tri") @db.VarChar(255)
+  tinhThanh String   @map("tinh_thanh") @db.VarChar(255)
+  quocGia   String   @map("quoc_gia") @db.VarChar(255)
+  hinhAnh   String?  @map("hinh_anh") @db.VarChar(255)
+  phong     Phong[]
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("ViTri")
+}
+
+// 3. BẢNG PHÒNG THUÊ
+model Phong {
+  id        Int        @id @default(autoincrement())
+  tenPhong  String     @map("ten_phong") @db.VarChar(255)
+  khach     Int        @default(1)
+  phongNgu  Int        @default(1) @map("phong_ngu")
+  giuong    Int        @default(1)
+  phongTam  Int        @default(1) @map("phong_tam")
+  moTa      String?    @map("mo_ta") @db.Text
+  giaTien   Int        @map("gia_tien")
+  mayGiat   Boolean    @default(false) @map("may_giat")
+  banLa     Boolean    @default(false) @map("ban_la")
+  tivi      Boolean    @default(false)
+  dieuHoa   Boolean    @default(false) @map("dieu_hoa")
+  wifi      Boolean    @default(false)
+  bep       Boolean    @default(false)
+  doXe      Boolean    @default(false) @map("do_xe")
+  hoBoi     Boolean    @default(false) @map("ho_boi")
+  banUi     Boolean    @default(false) @map("ban_ui")
+  hinhAnh   String?    @map("hinh_anh") @db.VarChar(255)
+  maViTri   Int?       @map("ma_vi_tri")
+  viTri     ViTri?     @relation(fields: [maViTri], references: [id], onDelete: SetNull)
+  datPhong  DatPhong[]
+  binhLuan  BinhLuan[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@index([maViTri])
+  @@map("Phong")
+}
+
+// 4. BẢNG ĐẶT PHÒNG
+model DatPhong {
+  id           Int       @id @default(autoincrement())
+  maPhong      Int       @map("ma_phong")
+  ngayDen      DateTime  @map("ngay_den")
+  ngayDi       DateTime  @map("ngay_di")
+  soLuongKhach Int       @map("so_luong_khach")
+  maNguoiDung  Int       @map("ma_nguoi_dat")
+  phong        Phong     @relation(fields: [maPhong], references: [id], onDelete: Cascade)
+  nguoiDung    NguoiDung @relation(fields: [maNguoiDung], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  tongTien     Int       @default(0) @map("tong_tien")
+  trangThai    String    @default("PENDING") @map("trang_thai") @db.VarChar(30) // PENDING | PAID | CANCELLED
+  phuongThucTT String    @default("VNPAY") @map("phuong_thuc_tt") @db.VarChar(30) // VNPAY | PAY_ON_ARRIVAL
+  maGiaoDich   String?   @map("ma_giao_dich") @db.VarChar(100)
+  maGiamGia    String?   @map("ma_giam_gia") @db.VarChar(50)
+  tienGiam     Int       @default(0) @map("tien_giam")
+
+  @@index([maPhong])
+  @@index([maNguoiDung])
+  @@map("DatPhong")
+}
+
+// 5. BẢNG BÌNH LUẬN
+model BinhLuan {
+  id              Int       @id @default(autoincrement())
+  maPhong         Int       @map("ma_phong")
+  maNguoiBinhLuan Int       @map("ma_nguoi_binh_luan")
+  ngayBinhLuan    DateTime  @default(now()) @map("ngay_binh_luan")
+  noiDung         String    @map("noi_dung") @db.Text
+  saoBinhLuan     Int       @default(5) @map("sao_binh_luan")
+  phong           Phong     @relation(fields: [maPhong], references: [id], onDelete: Cascade)
+  nguoiDung       NguoiDung @relation(fields: [maNguoiBinhLuan], references: [id], onDelete: Cascade)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([maPhong])
+  @@index([maNguoiBinhLuan])
+  @@map("BinhLuan")
+}
+
+// 6. BẢNG MÃ GIẢM GIÁ (VOUCHER / COUPON)
+model MaGiamGia {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique @db.VarChar(50)
+  moTa        String?  @map("mo_ta") @db.VarChar(255)
+  loaiGiam    String   @default("PERCENT") @map("loai_giam") @db.VarChar(20) // PERCENT | FIXED
+  giaTri      Int      @map("gia_tri") // VD: 10 (10%) hoặc 20 ($20)
+  giamToiDa   Int?     @map("giam_toi_da") // Giảm tối đa (USD) khi dùng PERCENT
+  donToiThieu Int      @default(0) @map("don_toi_thieu") // Giá trị đơn tối thiểu (USD)
+  soLuong     Int      @default(100) @map("so_luong")
+  daDung      Int      @default(0) @map("da_dung")
+  ngayHetHan  DateTime @map("ngay_het_han")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("MaGiamGia")
+}

@@ -1,0 +1,93 @@
+name: 🚀 LuxeStay Fullstack CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-ci:
+    name: 🧪 Backend Tests & Docker Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: database_airBNB
+        ports:
+          - 3307:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd="redis-cli ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    env:
+      PORT: 3069
+      DATABASE_URL: "mysql://root:root@127.0.0.1:3307/database_airBNB"
+      REDIS_HOST: "127.0.0.1"
+      REDIS_PORT: 6379
+      ELASTICSEARCH_NODE: "http://127.0.0.1:9200"
+      ACCESS_TOKEN_SECRET: "ci_test_access_secret_2026"
+      ACCESS_TOKEN_EXPIRES: "15m"
+      REFRESH_TOKEN_SECRET: "ci_test_refresh_secret_2026"
+      REFRESH_TOKEN_EXPIRES: "7d"
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - name: 📦 Install Backend Dependencies
+        run: npm ci
+
+      - name: 🗄️ Generate Prisma Client & Sync Schema
+        run: |
+          npx prisma generate
+          npx prisma db push
+
+      - name: 🧪 Run Automated Tests (10/10 Vitest + Supertest)
+        env:
+          NODE_ENV: test
+        run: npm test
+
+      - name: 🐳 Verify Production Docker Build
+        run: docker build -t luxestay-api-ci .
+
+  frontend-ci:
+    name: ⚡ Frontend Vite Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 📦 Install Frontend Dependencies
+        run: npm ci
+
+      - name: 🏗️ Build Production Bundle
+        run: npm run build

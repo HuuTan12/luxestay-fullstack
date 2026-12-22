@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "LuxeStay Dashboards"
+    orgId: 1
+    folder: "LuxeStay"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

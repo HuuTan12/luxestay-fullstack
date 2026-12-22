@@ -1,0 +1,21 @@
+# Dependencies & Build outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Environment secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS / Editor files
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+.postman/
+postman/
+
+# Local test uploads (Cloudinary handles production uploads)
+backend/public/images/local-*

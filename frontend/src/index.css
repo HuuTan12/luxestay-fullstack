@@ -1,0 +1,3312 @@
+/* Font chữ chuẩn Doanh nghiệp: Inter (UI & số liệu) + Be Vietnam Pro (Tiêu đề tiếng Việt sắc nét) */
+:root {
+  --font-ui: "Inter", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bs-font-sans-serif: var(--font-ui);
+  --bs-body-font-family: var(--font-ui);
+  --airbnb-primary: #ff385c;
+  --airbnb-primary-hover: #e00b41;
+  --luxe-text-accent: #d91b42;
+  --brand-berry: #ec4899;
+  --brand-violet: #8b5cf6;
+  --brand-indigo: #6366f1;
+  --brand-sunset: #f97316;
+  --airbnb-dark: #0f172a;
+  --airbnb-gray: #64748b;
+  --airbnb-border: #e2e8f0;
+  --airbnb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --airbnb-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  color: var(--airbnb-dark);
+  background-color: #fbf7fb;
+  background-image:
+    radial-gradient(at 10% 8%, rgba(255, 56, 92, 0.12) 0px, transparent 45%),
+    radial-gradient(at 92% 18%, rgba(139, 92, 246, 0.13) 0px, transparent 48%),
+    radial-gradient(at 18% 58%, rgba(236, 72, 153, 0.09) 0px, transparent 46%),
+    radial-gradient(at 88% 78%, rgba(99, 102, 241, 0.11) 0px, transparent 46%),
+    radial-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 26px 26px;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title-modern,
+.hero-headline,
+.brand-logo-text {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: rgba(255, 56, 92, 0.16);
+  color: #e00b41;
+}
+
+/* ==========================================================================
+   MÀU SẮC & NÚT BẤM CHUẨN AIRBNB 2026
+   ========================================================================== */
+.text-airbnb {
+  color: var(--luxe-text-accent, var(--airbnb-primary)) !important;
+}
+
+.bg-airbnb {
+  background-color: var(--airbnb-primary) !important;
+}
+
+.text-gradient-airbnb {
+  background: linear-gradient(120deg, #ff385c, #ec4899, #8b5cf6, #6366f1, #ff385c);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 6s linear infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 240% center;
+  }
+}
+
+.btn-airbnb {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff385c 0%, #e61e4d 55%, #d70466 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: transform 0.3s var(--airbnb-spring), box-shadow 0.3s var(--airbnb-smooth);
+}
+
+.btn-airbnb::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.btn-airbnb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 56, 92, 0.35);
+  color: #ffffff !important;
+}
+
+.btn-airbnb:hover::after {
+  left: 140%;
+}
+
+.btn-airbnb:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Nút AI Concierge Gradient chuyển động & phát sáng */
+.btn-ai {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6366f1 0%, #9333ea 50%, #ec4899 100%) !important;
+  background-size: 200% 200% !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.28);
+  transition:
+    transform 0.3s var(--airbnb-spring),
+    box-shadow 0.3s var(--airbnb-smooth),
+    background-position 0.5s ease;
+}
+
+.btn-ai:hover {
+  background-position: 100% 50% !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 26px rgba(168, 85, 247, 0.45);
+  color: #ffffff !important;
+}
+
+.btn-ai:hover .ai-sparkle-icon {
+  transform: rotate(24deg) scale(1.2);
+}
+
+.ai-sparkle-icon {
+  display: inline-block;
+  transition: transform 0.35s var(--airbnb-spring);
+}
+
+/* ==========================================================================
+   HEADER GLASSMORPHISM & HOVER ANIMATIONS
+   ========================================================================== */
+.header-glass {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 241, 245, 0.92) 0%,
+    rgba(255, 255, 255, 0.95) 48%,
+    rgba(243, 240, 255, 0.92) 100%
+  ) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  transition:
+    padding 0.28s var(--airbnb-smooth),
+    box-shadow 0.28s var(--airbnb-smooth),
+    background 0.28s ease;
+  z-index: 1030;
+}
+
+.header-mega-menu {
+  min-width: 390px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 1.35rem !important;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.16) !important;
+  animation: dropdownSlideIn 0.22s var(--airbnb-smooth);
+}
+
+.mega-dest-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 0.85rem;
+  text-decoration: none;
+  color: #0f172a;
+  transition: all 0.22s var(--airbnb-smooth);
+}
+
+.mega-dest-item:hover {
+  background: linear-gradient(135deg, #fff1f2, #f5f3ff);
+  transform: translateX(3px);
+}
+
+[data-theme="dark"] .header-mega-menu {
+  background: rgba(17, 24, 39, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="dark"] .mega-dest-item {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .mega-dest-item:hover {
+  background: rgba(255, 56, 92, 0.16);
+}
+
+.header-glass::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #ff385c,
+    #f97316,
+    #ec4899,
+    #8b5cf6,
+    #6366f1,
+    #ff385c
+  );
+  background-size: 240% 100%;
+  animation: gradientFlow 6s linear infinite;
+  opacity: 0.72;
+}
+
+.header-glass.header-scrolled {
+  background: rgba(255, 255, 255, 0.97) !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.08),
+    0 4px 16px rgba(255, 56, 92, 0.08);
+}
+
+/* Primary Nav Links (Màu sắc & Icon nhảy riêng từng mục) */
+.header-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.28s var(--airbnb-spring);
+  white-space: nowrap;
+}
+
+.header-nav-link i {
+  transition: transform 0.35s var(--airbnb-spring);
+}
+
+.header-nav-link:hover {
+  transform: translateY(-2px);
+  background: var(--nav-bg, #fff1f2);
+  color: var(--nav-color, #ff385c);
+  border-color: var(--nav-border, rgba(255, 56, 92, 0.28));
+  box-shadow: 0 8px 18px var(--nav-glow, rgba(255, 56, 92, 0.16));
+}
+
+.header-nav-link:hover i {
+  transform: scale(1.22) rotate(-10deg);
+}
+
+.header-nav-link.active {
+  background: linear-gradient(135deg, #ff385c 0%, #ec4899 100%);
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.3);
+}
+
+.header-search-wrap {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 310px;
+  max-width: 680px;
+}
+
+.header-search-wrap .form-control {
+  min-width: 0;
+  padding: 8px;
+}
+
+/* Live Search Autocomplete Dropdown */
+.search-suggestions-box {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  min-width: 340px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+  z-index: 1050;
+  overflow: hidden;
+  animation: dropdownSlideIn 0.22s var(--airbnb-smooth);
+}
+
+.search-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease, transform 0.2s var(--airbnb-smooth);
+}
+
+.search-suggest-item:last-child {
+  border-bottom: none;
+}
+
+.search-suggest-item:hover {
+  background: linear-gradient(90deg, #fff1f2, #fdf4ff);
+  transform: translateX(4px);
+}
+
+.search-suggest-thumb {
+  width: 48px;
+  height: 40px;
+  border-radius: 0.65rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.search-trend-chip {
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  color: #334155;
+  border-radius: 9999px;
+  padding: 5px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.25s var(--airbnb-spring);
+}
+
+.search-trend-chip:hover {
+  background: linear-gradient(135deg, #ff385c, #ec4899);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.28);
+}
+
+.header-auth-ghost {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  transition: all 0.28s var(--airbnb-spring);
+  white-space: nowrap;
+}
+
+.header-auth-ghost:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #fff1f2, #f5f3ff);
+  border-color: rgba(255, 56, 92, 0.45);
+  color: var(--airbnb-primary);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.14);
+}
+
+/* Logo Doanh nghiệp LuxeStay 3D Multi-Gradient */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform 0.3s var(--airbnb-spring);
+}
+
+.brand-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff385c 0%, #f97316 45%, #8b5cf6 100%);
+  background-size: 200% 200%;
+  animation: auroraShift 6s ease infinite;
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(255, 56, 92, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 0.4s var(--airbnb-spring), box-shadow 0.35s ease;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-logo-text {
+  font-weight: 800;
+  font-size: 1.38rem;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, #ff385c, #ec4899, #8b5cf6, #ff385c);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 5s linear infinite;
+}
+
+.brand-logo-sub {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo:hover .brand-logo-icon {
+  transform: rotate(-10deg) scale(1.12);
+  box-shadow:
+    0 12px 26px rgba(255, 56, 92, 0.48),
+    0 0 18px rgba(139, 92, 246, 0.35);
+}
+
+/* Viền phát sáng cầu vồng cho Account Avatar */
+.account-avatar-ring {
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff385c, #f59e0b, #8b5cf6, #06b6d4);
+  display: inline-flex;
+  transition: transform 0.35s var(--airbnb-spring), box-shadow 0.3s ease;
+}
+
+.account-pill:hover .account-avatar-ring {
+  transform: scale(1.08) rotate(8deg);
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+}
+
+/* Thanh tìm kiếm Pill đàn hồi */
+.search-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  min-height: 48px;
+  padding: 5px 7px 5px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.28s var(--airbnb-smooth),
+    box-shadow 0.28s var(--airbnb-smooth),
+    border-color 0.25s ease;
+  width: 100%;
+  max-width: 100%;
+}
+
+.search-pill:hover {
+  transform: translateY(-1px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.search-pill:focus-within {
+  transform: translateY(-1px);
+  border-color: rgba(255, 56, 92, 0.55);
+  box-shadow:
+    0 10px 28px rgba(255, 56, 92, 0.14),
+    0 0 0 4px rgba(255, 56, 92, 0.1);
+}
+
+.search-icon-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff385c 0%, #d70466 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--airbnb-spring), box-shadow 0.3s ease;
+}
+
+.search-icon-btn:hover {
+  transform: scale(1.1) rotate(8deg);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.45);
+}
+
+.voice-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--airbnb-spring);
+}
+
+.voice-btn:hover {
+  background: rgba(255, 56, 92, 0.1);
+  color: var(--airbnb-primary);
+  transform: scale(1.12);
+}
+
+.voice-btn.listening {
+  background: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+  animation: micPulse 1.3s infinite;
+}
+
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+/* Nút Tài khoản góc phải */
+.account-pill {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  padding: 5px 6px 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 0.28s var(--airbnb-spring),
+    box-shadow 0.28s var(--airbnb-smooth),
+    border-color 0.25s ease;
+}
+
+.account-pill::after,
+.wishlist-header-btn::after,
+.header-nav-link::after {
+  display: none !important;
+}
+
+.account-pill:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.account-pill:hover .account-menu-icon {
+  color: var(--airbnb-primary) !important;
+  transform: scale(1.1);
+}
+
+.account-menu-icon {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.account-avatar-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: transform 0.3s var(--airbnb-spring);
+}
+
+.account-pill:hover .account-avatar-badge {
+  transform: scale(1.06);
+}
+
+/* Dropdown Menu mượt mà & sang trọng */
+.dropdown-menu-pro {
+  min-width: 300px !important;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 1.35rem !important;
+  box-shadow:
+    0 24px 55px rgba(15, 23, 42, 0.16),
+    0 6px 20px rgba(255, 56, 92, 0.08) !important;
+  animation: dropdownSlideIn 0.24s var(--airbnb-smooth);
+  overflow: hidden;
+}
+
+.dropdown-menu-pro::before,
+.header-mega-menu::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+}
+
+.dropdown-header-grad {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 56, 92, 0.09) 0%,
+    rgba(236, 72, 153, 0.06) 50%,
+    rgba(139, 92, 246, 0.09) 100%
+  );
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+[data-theme="dark"] .dropdown-header-grad {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 56, 92, 0.18) 0%,
+    rgba(139, 92, 246, 0.18) 100%
+  );
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-item-pro {
+  border-radius: 0.9rem !important;
+  padding: 9px 12px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #1e293b;
+  transition:
+    transform 0.24s var(--airbnb-smooth),
+    background 0.22s ease,
+    color 0.22s ease !important;
+}
+
+[data-theme="dark"] .dropdown-item-pro {
+  color: #f1f5f9 !important;
+}
+
+.dropdown-icon-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  transition: transform 0.28s var(--airbnb-spring);
+}
+
+.dropdown-item-pro:hover {
+  background: linear-gradient(135deg, #fff1f2, #f5f3ff) !important;
+  color: var(--airbnb-primary-hover) !important;
+  transform: translateX(4px);
+}
+
+.dropdown-item-pro:hover .dropdown-icon-pill {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+[data-theme="dark"] .dropdown-item-pro:hover {
+  background: rgba(255, 56, 92, 0.16) !important;
+  color: #ffffff !important;
+}
+
+.dropdown-item-pro.danger-item:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #dc2626 !important;
+}
+
+/* ==========================================================================
+   ROOM CARD & CATEGORY HOVER ANIMATIONS
+   ========================================================================== */
+.card-room {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.35rem;
+  padding: 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s var(--airbnb-smooth), box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.card-room:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 56, 92, 0.32);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.11);
+}
+
+.card-room-img-wrapper {
+  overflow: hidden;
+  border-radius: 1.15rem;
+  aspect-ratio: 20 / 19;
+  position: relative;
+  background-color: #f3f4f6;
+  transition: box-shadow 0.32s var(--airbnb-smooth);
+}
+
+.card-room:hover .card-room-img-wrapper {
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14) !important;
+}
+
+.card-room-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--airbnb-smooth);
+}
+
+.card-room:hover .card-room-img {
+  transform: scale(1.07);
+}
+
+.category-pill-btn {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  border-radius: 1rem !important;
+  padding: 10px 16px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  color: #64748b;
+  transition: all 0.28s var(--airbnb-spring);
+}
+
+.category-pill-btn:hover {
+  background: #f8fafc !important;
+  color: #0f172a;
+  transform: translateY(-3px);
+}
+
+.category-pill-btn.active {
+  background: #fff1f2 !important;
+  border-color: rgba(255, 56, 92, 0.35) !important;
+  color: var(--airbnb-primary) !important;
+  font-weight: 700;
+}
+
+.category-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+  transition: transform 0.3s var(--airbnb-spring);
+}
+
+.category-thumb-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.12), rgba(139, 92, 246, 0.12));
+  color: var(--luxe-text-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s var(--airbnb-spring), background 0.25s ease;
+}
+
+.category-pill-btn:hover .category-thumb,
+.category-pill-btn:hover .category-thumb-icon {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   HOME SECTIONS — AIRBNB MODERN TECH + WARM HOSPITALITY 2026
+   ========================================================================== */
+.section-kicker-airbnb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--airbnb-primary);
+}
+
+.section-title-modern {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+/* 1. HERO SECTION — SPLIT MESH GRADIENT + FLOATING PHOTO COLLAGE */
+.airbnb-hero-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 56, 92, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.14) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(255, 241, 245, 0.72) 0%, rgba(251, 247, 251, 0.35) 100%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 56, 92, 0.2);
+  box-shadow: 0 4px 14px rgba(255, 56, 92, 0.08);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.hero-headline {
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #0f172a;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 576px) {
+  .hero-stats-grid {
+    gap: 14px;
+    max-width: 540px;
+  }
+}
+
+.hero-stat-chip {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 10px 12px;
+  transition: transform 0.28s var(--airbnb-spring), box-shadow 0.28s ease;
+}
+
+@media (min-width: 576px) {
+  .hero-stat-chip {
+    padding: 12px 16px;
+  }
+}
+
+.hero-stat-chip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Bento Photo Mosaic bên phải Hero */
+.hero-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  position: relative;
+}
+
+.hero-mosaic-card {
+  position: relative;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+  transition: transform 0.4s var(--airbnb-spring), box-shadow 0.4s ease;
+}
+
+.hero-mosaic-card.tall {
+  grid-row: span 2;
+  height: 360px;
+}
+
+.hero-mosaic-card.short {
+  height: 173px;
+}
+
+.hero-mosaic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--airbnb-smooth);
+}
+
+.hero-mosaic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 42px rgba(255, 56, 92, 0.16);
+}
+
+.hero-mosaic-card:hover img {
+  transform: scale(1.07);
+}
+
+.hero-mosaic-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 0.9rem;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Thanh Quick Filter nổi chuẩn Airbnb */
+.airbnb-filter-bar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  padding: 12px 18px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.airbnb-filter-bar:hover,
+.airbnb-filter-bar:focus-within {
+  border-color: rgba(255, 56, 92, 0.35);
+  box-shadow: 0 20px 50px rgba(255, 56, 92, 0.1);
+}
+
+.airbnb-filter-cell {
+  flex: 1 1 125px;
+  min-width: 120px;
+  padding: 4px 10px;
+  border-radius: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.airbnb-filter-cell:hover {
+  background-color: #f8fafc;
+}
+
+[data-theme="dark"] .airbnb-filter-cell:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.airbnb-filter-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.airbnb-filter-select {
+  border: none !important;
+  background-color: transparent !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  color: #0f172a !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.airbnb-filter-divider {
+  width: 1px;
+  height: 36px;
+  background-color: #e2e8f0;
+}
+
+.airbnb-filter-submit {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 1200px) {
+  .airbnb-filter-submit {
+    flex: 0 0 auto;
+  }
+}
+
+/* 2. BENTO COLLECTION CARDS */
+.bento-collection-section {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(226, 232, 240, 0.65);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+}
+
+.bento-tile {
+  position: relative;
+  height: 270px;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  display: block;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.36s var(--airbnb-spring),
+    box-shadow 0.36s var(--airbnb-smooth);
+}
+
+.bento-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(255, 56, 92, 0.15);
+}
+
+.bento-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--airbnb-smooth);
+}
+
+.bento-tile:hover .bento-tile-img {
+  transform: scale(1.08);
+}
+
+.bento-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.06) 24%,
+    rgba(15, 23, 42, 0.52) 64%,
+    rgba(15, 23, 42, 0.9) 100%
+  );
+}
+
+.bento-tile-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 9999px;
+}
+
+.bento-tile-circle-arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--airbnb-spring);
+}
+
+.bento-tile:hover .bento-tile-circle-arrow {
+  background: var(--airbnb-primary);
+  color: #ffffff;
+  transform: rotate(45deg) scale(1.1);
+}
+
+.bento-tile-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  color: #ffffff;
+}
+
+/* 3. SPOTLIGHT ROOM CAROUSEL (MODERN SPLIT CARD) */
+.spotlight-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+}
+
+.spotlight-media {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: spotlightFade 0.45s var(--airbnb-smooth);
+}
+
+@keyframes spotlightFade {
+  from {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.spotlight-ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--airbnb-spring);
+}
+
+.spotlight-ctrl-btn:hover {
+  border-color: var(--airbnb-primary);
+  background: var(--airbnb-primary);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.spotlight-thumb-btn {
+  width: 64px;
+  height: 46px;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+.spotlight-thumb-btn.active,
+.spotlight-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--airbnb-primary);
+  transform: translateY(-2px);
+}
+
+.spotlight-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. PERKS & ENTERPRISE FEATURE RAIL */
+.perks-rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scroll-snap-type: x mandatory;
+}
+
+.perk-modern-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.32s var(--airbnb-spring);
+}
+
+.perk-modern-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 56, 92, 0.35);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+}
+
+.perk-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  transition: transform 0.35s var(--airbnb-spring);
+}
+
+.perk-modern-card:hover .perk-icon-box {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+/* 5. AI BANNER CTA + COMMUNITY STORIES */
+.ai-banner-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, #111827 0%, #1e1b4b 55%, #3b0764 100%);
+  color: #ffffff;
+  box-shadow: 0 24px 50px rgba(30, 27, 75, 0.25);
+}
+
+.ai-banner-glow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   VIP PRO FOOTER: DARK OBSIDIAN GLASS + AMBIENT GLOW + NEON HOVER
+   ========================================================================== */
+.footer-enterprise {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 10%, #1e1b4b 0%, #0f172a 48%, #090d16 100%);
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-enterprise::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6, #3b82f6, #ff385c);
+  background-size: 240% 100%;
+  animation: gradientFlow 6s linear infinite;
+}
+
+.footer-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  opacity: 0.38;
+  animation: floatOrb 11s ease-in-out infinite alternate;
+}
+
+.footer-glow-left {
+  top: -90px;
+  left: -60px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255, 56, 92, 0.55), transparent 70%);
+}
+
+.footer-glow-right {
+  bottom: -100px;
+  right: -60px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.45), transparent 70%);
+  animation-delay: -4s;
+}
+
+/* Newsletter Glass Card inside Footer */
+.footer-newsletter-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-newsletter-card:hover {
+  border-color: rgba(255, 56, 92, 0.4);
+  box-shadow: 0 24px 55px rgba(255, 56, 92, 0.12);
+}
+
+.footer-input-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  padding: 5px 5px 5px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-input-pill:focus-within {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 4px rgba(255, 56, 92, 0.18);
+}
+
+.footer-input-pill input {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  font-size: 0.9rem;
+}
+
+.footer-input-pill input::placeholder {
+  color: #94a3b8;
+}
+
+.footer-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 1.15rem;
+}
+
+.footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  transition: color 0.25s ease, transform 0.28s var(--airbnb-smooth);
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+  transition: width 0.32s var(--airbnb-smooth);
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  transform: translateX(6px);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s var(--airbnb-spring);
+  cursor: default;
+}
+
+.footer-tech-pill:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 56, 92, 0.16);
+  border-color: rgba(255, 56, 92, 0.55);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 56, 92, 0.25);
+}
+
+.footer-social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.32s var(--airbnb-spring);
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-5px) rotate(8deg) scale(1.06);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.footer-social-btn.fb:hover {
+  background: #1877f2;
+  box-shadow: 0 10px 22px rgba(24, 119, 242, 0.45);
+}
+
+.footer-social-btn.tw:hover {
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 22px rgba(255, 255, 255, 0.16);
+}
+
+.footer-social-btn.ig:hover {
+  background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+  box-shadow: 0 10px 22px rgba(236, 72, 153, 0.48);
+}
+
+.footer-social-btn.yt:hover {
+  background: #ff0000;
+  box-shadow: 0 10px 22px rgba(255, 0, 0, 0.42);
+}
+
+.footer-locale-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.25s var(--airbnb-spring);
+}
+
+.footer-locale-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #ff385c 0%, #d70466 100%);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 56, 92, 0.35);
+  transition: all 0.3s var(--airbnb-spring);
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 26px rgba(255, 56, 92, 0.55);
+}
+
+.back-to-top-btn:hover i {
+  transform: translateY(-2px);
+}
+
+.back-to-top-btn i {
+  transition: transform 0.25s ease;
+}
+
+.footer-watermark {
+  position: absolute;
+  bottom: -14px;
+  right: 3%;
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* Ẩn thanh cuộn xấu cho thanh lọc vị trí ngang */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   VIP PRO MOTION PACK: SCROLL PROGRESS, REVEAL, AURORA, MARQUEE, GLOWS
+   ========================================================================== */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2000;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6, #6366f1);
+  background-size: 200% 100%;
+  animation: gradientFlow 3.5s linear infinite;
+  box-shadow: 0 0 12px rgba(255, 56, 92, 0.65);
+  transition: width 0.08s linear;
+}
+
+/* Scroll-triggered Reveal */
+.reveal-base {
+  opacity: 0;
+  transition:
+    opacity 0.72s var(--airbnb-smooth),
+    transform 0.72s var(--airbnb-smooth);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(34px);
+}
+
+.reveal-left {
+  transform: translateX(-34px);
+}
+
+.reveal-right {
+  transform: translateX(34px);
+}
+
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Ambient Floating Orbs & Kinetic Cards */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: floatOrb 9s ease-in-out infinite alternate;
+}
+
+.hero-orb-1 {
+  top: -60px;
+  left: -40px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255, 56, 92, 0.35), transparent 70%);
+}
+
+.hero-orb-2 {
+  top: 20px;
+  right: -40px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28), transparent 70%);
+  animation-delay: -3s;
+}
+
+.hero-orb-3 {
+  bottom: -80px;
+  left: 38%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.2), transparent 70%);
+  animation-delay: -5.5s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(28px, -22px) scale(1.12);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-slow-delayed {
+  animation: floatSlow 6.2s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Vệt sáng lướt chéo (Shine Sweep) cho mọi Card VIP */
+.shine-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  z-index: 4;
+  pointer-events: none;
+  transition: left 0.75s ease;
+}
+
+.shine-card:hover::before {
+  left: 145%;
+}
+
+/* Infinite Destination Marquee */
+.marquee-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 0;
+  background: linear-gradient(90deg, #fff5f7 0%, #f8fafc 50%, #f5f3ff 100%);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(-90deg, #ffffff, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  padding: 8px 18px 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: all 0.28s var(--airbnb-spring);
+  white-space: nowrap;
+}
+
+.marquee-pill:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--pill-color, var(--airbnb-primary));
+  color: var(--pill-color, var(--airbnb-primary));
+  box-shadow: 0 10px 22px rgba(255, 56, 92, 0.16);
+}
+
+.marquee-icon-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+/* Vibrant Bento Multi-Color Hover Glow */
+.bento-tile-glow:hover {
+  box-shadow:
+    0 24px 50px var(--tile-glow, rgba(255, 56, 92, 0.28)),
+    0 0 0 2px var(--tile-accent, #ff385c) !important;
+}
+
+/* Heart Pop Animation on RoomCard */
+.heart-btn-anim {
+  transition: transform 0.25s var(--airbnb-spring);
+}
+
+.heart-btn-anim:hover {
+  transform: scale(1.22);
+}
+
+.heart-pop {
+  animation: heartPopAnim 0.45s var(--airbnb-spring);
+}
+
+@keyframes heartPopAnim {
+  0% {
+    transform: scale(0.7);
+  }
+  50% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animated Live Dot */
+.live-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  animation: liveDotPulse 1.8s infinite;
+}
+
+@keyframes liveDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Vibrant Perks Gradient Hover Border */
+.perk-modern-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.perk-modern-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6, #3b82f6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--airbnb-smooth);
+}
+
+.perk-modern-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Aurora Animated Banner */
+.ai-banner-card {
+  background: linear-gradient(125deg, #111827, #311042, #581c87, #be185d, #111827);
+  background-size: 300% 300%;
+  animation: auroraShift 10s ease infinite;
+}
+
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ==========================================================================
+   CREATIVE ADD-ONS: WISHLIST, SKELETON, SORT PILLS, TESTIMONIALS, FLOAT DOCK
+   ========================================================================== */
+.wishlist-header-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.28s var(--airbnb-spring);
+}
+
+.wishlist-header-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(255, 56, 92, 0.45);
+  background: #fff1f2;
+  color: var(--airbnb-primary);
+  box-shadow: 0 8px 18px rgba(255, 56, 92, 0.16);
+}
+
+.wishlist-count-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff385c, #ec4899);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(255, 56, 92, 0.45);
+}
+
+/* Skeleton Shimmer Loading */
+.skeleton-box {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.4s infinite linear;
+  border-radius: 0.75rem;
+}
+
+.skeleton-img {
+  aspect-ratio: 20 / 19;
+  border-radius: 1.15rem;
+}
+
+.skeleton-line {
+  height: 14px;
+}
+
+.w-40 {
+  width: 40%;
+}
+
+@keyframes shimmerLoad {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Filter & Sort Pill Controls */
+.filter-chip-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.24s var(--airbnb-spring);
+}
+
+.filter-chip-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 56, 92, 0.4);
+  color: var(--airbnb-primary);
+  background: #fff8f9;
+}
+
+.filter-chip-btn.active {
+  background: linear-gradient(135deg, #ff385c, #ec4899);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.28);
+}
+
+/* Testimonials & Host Estimator */
+.testimonial-host-section {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.09), transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(255, 56, 92, 0.09), transparent 45%),
+    rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.luxe-frosted-band {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(226, 232, 240, 0.65);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+}
+
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  padding: 24px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+  transition: all 0.32s var(--airbnb-spring);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 56, 92, 0.32);
+  box-shadow: 0 18px 38px rgba(255, 56, 92, 0.12);
+}
+
+.host-estimator-card {
+  background: linear-gradient(135deg, #fff5f7 0%, #ffffff 55%, #f5f3ff 100%);
+  border: 1px solid rgba(255, 56, 92, 0.18);
+  border-radius: 1.75rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.estimator-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.luxe-range-slider::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #ff385c, #8b5cf6);
+  box-shadow: 0 2px 10px rgba(255, 56, 92, 0.45);
+}
+
+/* Floating Quick Dock */
+.floating-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.floating-ai-fab {
+  border: none;
+  border-radius: 9999px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, #6366f1 0%, #9333ea 50%, #ff385c 100%);
+  background-size: 200% 200%;
+  animation: auroraShift 5s ease infinite;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 28px rgba(147, 51, 234, 0.4);
+  transition: transform 0.3s var(--airbnb-spring), box-shadow 0.3s ease;
+}
+
+.floating-ai-fab:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 16px 36px rgba(255, 56, 92, 0.48);
+}
+
+.floating-top-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  transition: all 0.28s var(--airbnb-spring);
+}
+
+.floating-top-fab:hover {
+  background: var(--airbnb-primary);
+  border-color: var(--airbnb-primary);
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Auth Pages Soft Mesh */
+.auth-mesh-bg {
+  background-color: #fbf7fb;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 56, 92, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
+    radial-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+/* ==========================================================================
+   SUB-PAGES UNIFIED LUXESTAY POLISH (DETAIL, PROFILE, ADMIN, PAYMENT)
+   ========================================================================== */
+.luxe-page-banner {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 56, 92, 0.13) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.13) 0%, transparent 45%),
+    rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+}
+
+.luxe-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 14px 38px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s var(--airbnb-smooth), box-shadow 0.3s ease;
+}
+
+.luxe-glass-card-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+}
+
+.luxe-glass-card:hover {
+  box-shadow: 0 22px 50px rgba(255, 56, 92, 0.11);
+}
+
+.luxe-toolbar-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1.25rem;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.amenity-pill-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  transition: all 0.25s var(--airbnb-spring);
+}
+
+.amenity-pill-card.available:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 56, 92, 0.38);
+  box-shadow: 0 8px 20px rgba(255, 56, 92, 0.1);
+}
+
+.amenity-icon-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.12), rgba(139, 92, 246, 0.12));
+  color: var(--airbnb-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+.booking-sticky-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+}
+
+.booking-sticky-box::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+}
+
+.trip-card-pro {
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+  transition: all 0.3s var(--airbnb-smooth);
+}
+
+.trip-card-pro:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 56, 92, 0.3);
+  box-shadow: 0 18px 40px rgba(255, 56, 92, 0.11);
+}
+
+.trip-card-pro img {
+  transition: transform 0.5s var(--airbnb-smooth);
+}
+
+.trip-card-pro:hover img {
+  transform: scale(1.06);
+}
+
+.kpi-stat-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 1.35rem;
+  padding: 20px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+  transition: all 0.3s var(--airbnb-spring);
+}
+
+.kpi-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 56, 92, 0.32);
+  box-shadow: 0 18px 40px rgba(255, 56, 92, 0.12);
+}
+
+.kpi-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.qr-frame-glow {
+  padding: 18px;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #fff1f2, #ffffff, #f5f3ff);
+  border: 2px solid rgba(255, 56, 92, 0.22);
+  box-shadow: 0 14px 35px rgba(139, 92, 246, 0.14);
+  display: inline-block;
+}
+
+/* Auth Card Top Accent + Toast Polish */
+.auth-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.1);
+}
+
+.auth-glass-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+}
+
+.Toastify__toast {
+  border-radius: 1rem !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.88rem !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* ==========================================================================
+   CUSTOM GRADIENT SCROLLBAR + ROOM HOVER AMENITIES + DETAIL BENTO GALLERY
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff385c, #8b5cf6);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+/* RoomCard Quick Hover Amenity Bar */
+.room-hover-overlay {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s var(--airbnb-smooth);
+  z-index: 5;
+}
+
+.card-room:hover .room-hover-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.room-quick-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff385c, #ec4899);
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.room-quick-btn:hover {
+  transform: scale(1.06);
+}
+
+/* Detail Page 3-Panel Editorial Bento Gallery */
+.detail-bento-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, 220px);
+  gap: 12px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.detail-bento-main {
+  grid-row: span 2;
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-bento-sub {
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-bento-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--airbnb-smooth);
+}
+
+.detail-bento-main:hover img,
+.detail-bento-sub:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 767px) {
+  .detail-bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 280px;
+  }
+  .detail-bento-main {
+    grid-row: span 1;
+  }
+  .detail-bento-sub {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   MIDNIGHT AURORA DARK MODE ([data-theme="dark"])
+   ========================================================================== */
+[data-theme="dark"] {
+  --luxe-text-accent: #fb7185;
+}
+
+[data-theme="dark"] body {
+  background-color: #070b14;
+  color: #e2e8f0;
+  background-image:
+    radial-gradient(at 12% 10%, rgba(255, 56, 92, 0.16) 0px, transparent 45%),
+    radial-gradient(at 88% 20%, rgba(139, 92, 246, 0.18) 0px, transparent 48%),
+    radial-gradient(at 20% 65%, rgba(236, 72, 153, 0.12) 0px, transparent 46%),
+    radial-gradient(at 85% 85%, rgba(99, 102, 241, 0.15) 0px, transparent 46%),
+    radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 26px 26px;
+}
+
+[data-theme="dark"] .header-glass {
+  background: linear-gradient(
+    115deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(17, 24, 39, 0.92) 50%,
+    rgba(30, 27, 75, 0.88) 100%
+  ) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .header-glass.header-scrolled {
+  background: rgba(11, 16, 30, 0.96) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .header-nav-link,
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] .brand-logo-sub {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .section-title-modern,
+[data-theme="dark"] .hero-headline {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .search-pill,
+[data-theme="dark"] .account-pill,
+[data-theme="dark"] .wishlist-header-btn,
+[data-theme="dark"] .header-auth-ghost,
+[data-theme="dark"] .airbnb-filter-bar,
+[data-theme="dark"] .hero-badge-pill,
+[data-theme="dark"] .hero-stat-chip,
+[data-theme="dark"] .marquee-pill,
+[data-theme="dark"] .filter-chip-btn,
+[data-theme="dark"] .spotlight-ctrl-btn,
+[data-theme="dark"] .amenity-pill-card {
+  background: rgba(15, 23, 42, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .filter-chip-btn.active {
+  background: linear-gradient(135deg, #ff385c, #ec4899) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .search-pill input,
+[data-theme="dark"] .airbnb-filter-select,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  color: #f8fafc !important;
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="dark"] .search-pill input {
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .search-pill input::placeholder,
+[data-theme="dark"] .form-control::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .airbnb-hero-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 56, 92, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.18) 0%, transparent 44%),
+    transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .marquee-wrapper {
+  background: rgba(15, 23, 42, 0.65);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .marquee-wrapper::before {
+  background: linear-gradient(90deg, #070b14, transparent);
+}
+
+[data-theme="dark"] .marquee-wrapper::after {
+  background: linear-gradient(-90deg, #070b14, transparent);
+}
+
+[data-theme="dark"] .bento-collection-section,
+[data-theme="dark"] .luxe-frosted-band,
+[data-theme="dark"] .testimonial-host-section,
+[data-theme="dark"] .luxe-page-banner {
+  background: rgba(15, 23, 42, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .card-room,
+[data-theme="dark"] .luxe-glass-card,
+[data-theme="dark"] .luxe-toolbar-glass,
+[data-theme="dark"] .trip-card-pro,
+[data-theme="dark"] .kpi-stat-card,
+[data-theme="dark"] .testimonial-card,
+[data-theme="dark"] .perk-modern-card,
+[data-theme="dark"] .estimator-box,
+[data-theme="dark"] .booking-sticky-box,
+[data-theme="dark"] .search-suggestions-box,
+[data-theme="dark"] .dropdown-menu-pro,
+[data-theme="dark"] .auth-glass-card,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .offcanvas {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .search-suggest-item {
+  color: #f1f5f9 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .search-suggest-item:hover {
+  background: rgba(255, 56, 92, 0.15) !important;
+}
+
+[data-theme="dark"] .dropdown-divider {
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="dark"] .host-estimator-card {
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.14), rgba(17, 24, 39, 0.9), rgba(139, 92, 246, 0.16)) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="dark"] .hero-mosaic-label,
+[data-theme="dark"] .floating-top-fab {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e2e8f0;
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .table-light {
+  --bs-table-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-color: #f8fafc;
+}
+
+[data-theme="dark"] .btn-outline-dark {
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-theme="dark"] .btn-outline-dark:hover {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+  color: #93c5fd !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+}
+
+[data-theme="dark"] .btn-outline-primary:hover {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-outline-success {
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.45) !important;
+}
+
+[data-theme="dark"] .btn-outline-success:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+  color: #cbd5e1 !important;
+  border-color: rgba(203, 213, 225, 0.35) !important;
+}
+
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.luxe-tint-box {
+  background: linear-gradient(135deg, #fff5f7, #f5f3ff);
+  border: 1px solid rgba(255, 56, 92, 0.18);
+}
+
+[data-theme="dark"] .luxe-tint-box {
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.14), rgba(139, 92, 246, 0.16)) !important;
+  border-color: rgba(255, 56, 92, 0.3) !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .bg-light {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .badge.bg-white {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .category-pill-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .category-thumb-icon {
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.22), rgba(139, 92, 246, 0.22));
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .btn-light {
+  background-color: rgba(30, 41, 59, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="dark"] .badge.bg-dark {
+  background: rgba(255, 56, 92, 0.22) !important;
+  color: #ffd1dc !important;
+  border: 1px solid rgba(255, 56, 92, 0.42);
+}
+
+[data-theme="dark"] .spotlight-media {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .category-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .category-pill-btn.active {
+  background: linear-gradient(135deg, rgba(255, 56, 92, 0.18), rgba(168, 85, 247, 0.14)) !important;
+  border-color: rgba(255, 56, 92, 0.48) !important;
+  color: #ff6b8b !important;
+  box-shadow: 0 6px 20px rgba(255, 56, 92, 0.16);
+}
+
+.footer-enterprise .text-secondary {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .border {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="dark"] input[type="date"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .auth-mesh-bg {
+  background-color: #070b14;
+}
+
+/* ==========================================================================
+   CUTE & BOUNCY HOVER + AMBIENT FLOATING MOTION PACK
+   ========================================================================== */
+@keyframes jellyPop {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.12, 0.9);
+  }
+  55% {
+    transform: scale(0.94, 1.08);
+  }
+  75% {
+    transform: scale(1.04, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes cuteHop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+  70% {
+    transform: translateY(-2px) rotate(6deg);
+  }
+}
+
+@keyframes heartWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-14deg) scale(1.18);
+  }
+  55% {
+    transform: rotate(14deg) scale(1.22);
+  }
+  80% {
+    transform: rotate(-6deg) scale(1.12);
+  }
+}
+
+@keyframes cuteDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(10px, -14px, 0) rotate(7deg);
+  }
+  66% {
+    transform: translate3d(-8px, -7px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes cuteTwinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+/* Cute Ambient Floating Bubbles quanh Hero */
+.cute-floater {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 26px rgba(255, 56, 92, 0.14);
+  pointer-events: none;
+  z-index: 1;
+  animation: cuteDrift 6.5s ease-in-out infinite;
+}
+
+[data-theme="dark"] .cute-floater {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.cute-floater-1 {
+  top: 28px;
+  left: 46%;
+  width: 44px;
+  height: 44px;
+  color: #ff385c;
+  font-size: 1.15rem;
+  animation-duration: 5.8s;
+}
+
+.cute-floater-2 {
+  top: 110px;
+  right: 3%;
+  width: 48px;
+  height: 48px;
+  color: #8b5cf6;
+  font-size: 1.25rem;
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.cute-floater-3 {
+  bottom: 115px;
+  left: 3%;
+  width: 40px;
+  height: 40px;
+  color: #f59e0b;
+  font-size: 1.1rem;
+  animation-delay: -3.5s;
+  animation-duration: 6.2s;
+}
+
+.cute-floater-4 {
+  bottom: 95px;
+  right: 45%;
+  width: 38px;
+  height: 38px;
+  color: #ec4899;
+  font-size: 1rem;
+  animation-delay: -1.2s;
+  animation-duration: 5.4s;
+}
+
+/* Hover Cute Effects trên các nút, icon & thẻ */
+.brand-logo:hover .brand-logo-icon {
+  animation: jellyPop 0.55s ease;
+}
+
+.wishlist-header-btn:hover i {
+  animation: heartWiggle 0.6s ease;
+}
+
+.btn-airbnb:hover,
+.btn-ai:hover,
+.filter-chip-btn:hover,
+.search-trend-chip:hover,
+.hero-stat-chip:hover {
+  transition-timing-function: var(--airbnb-smooth);
+}
+
+.category-pill-btn:hover .category-thumb,
+.category-pill-btn:hover .category-thumb-icon,
+.category-pill-btn:hover i {
+  transform: translateY(-2px);
+}
+
+.floating-ai-fab {
+  animation: auroraShift 5s ease infinite, floatSlow 3.8s ease-in-out infinite;
+}
+
+.floating-ai-fab:hover {
+  animation: jellyPop 0.45s ease;
+}
+
+.floating-top-fab:hover i {
+  animation: cuteHop 0.5s ease;
+}
+
+.footer-tech-pill:hover i {
+  animation: cuteHop 0.5s ease;
+}
+
+.footer-social-btn:hover i {
+  animation: cuteTwinkle 0.6s ease;
+}
+
+.room-hover-overlay i {
+  display: inline-block;
+  transition: transform 0.25s var(--airbnb-spring), color 0.2s ease;
+}
+
+.room-hover-overlay i:hover {
+  transform: translateY(-4px) scale(1.25);
+  color: #ff85a1;
+}
+
+.amenity-pill-card.available:hover .amenity-icon-dot {
+  animation: jellyPop 0.5s ease;
+}
+
+.kpi-stat-card:hover .kpi-icon-circle {
+  animation: cuteHop 0.55s ease;
+}
+
+/* ==========================================================================
+   CURSOR MAGIC SPARKLES + HEART BURST + KAWAII AI TOOLTIP + INPUT GLOW
+   ========================================================================== */
+.cute-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.cute-cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 56, 92, 0.08) 0%,
+    rgba(139, 92, 246, 0.06) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-magic-sparkle {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: magicSparkleFloat 0.68s ease-out forwards;
+}
+
+@keyframes magicSparkleFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(calc(-50% + var(--dx) * 0.5), calc(-50% + var(--dy) * 0.5))
+      scale(1.15) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.3) rotate(180deg);
+  }
+}
+
+/* Heart Confetti Burst khi bấm thả tim */
+.heart-burst-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart-burst-particles i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0;
+}
+
+.heart-burst-particles .b1 { color: #ff385c; animation: burst1 0.65s ease-out forwards; }
+.heart-burst-particles .b2 { color: #ec4899; animation: burst2 0.65s ease-out forwards; }
+.heart-burst-particles .b3 { color: #8b5cf6; animation: burst3 0.65s ease-out forwards; }
+.heart-burst-particles .b4 { color: #f59e0b; animation: burst4 0.65s ease-out forwards; }
+.heart-burst-particles .b5 { color: #fb7185; animation: burst5 0.65s ease-out forwards; }
+.heart-burst-particles .b6 { color: #6366f1; animation: burst6 0.65s ease-out forwards; }
+
+@keyframes burst1 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(-26px, -24px) scale(1.1); } }
+@keyframes burst2 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(18px, -28px) scale(1.15); } }
+@keyframes burst3 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(24px, 6px) scale(1); } }
+@keyframes burst4 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(-28px, 8px) scale(1.1); } }
+@keyframes burst5 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(-12px, 24px) scale(1); } }
+@keyframes burst6 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(14px, 22px) scale(1.1); } }
+
+/* Bong bóng thoại cute trên nút AI nổi */
+.floating-ai-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.floating-cute-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 56, 92, 0.25);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  transform: translateX(10px) scale(0.92);
+  pointer-events: none;
+  transition: all 0.28s var(--airbnb-spring);
+}
+
+[data-theme="dark"] .floating-cute-tooltip {
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border-color: rgba(255, 56, 92, 0.45);
+}
+
+.floating-ai-wrap:hover .floating-cute-tooltip {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Form input pastel glow + cute camera hover */
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(255, 56, 92, 0.55) !important;
+  box-shadow: 0 0 0 4px rgba(255, 56, 92, 0.12) !important;
+}
+
+label[for="avatar-upload"]:hover i {
+  animation: cuteHop 0.55s ease;
+}
+
+/* Cute 3D tilt hover on Showcase & Bento tiles */
+.spotlight-card:hover .live-pulse-dot {
+  transform: scale(1.3);
+}
+
+.bento-tile:hover .bento-tile-pill {
+  animation: jellyPop 0.5s ease;
+}
+
+.testimonial-card:hover img {
+  transform: scale(1.12) rotate(-4deg);
+  transition: transform 0.35s var(--airbnb-spring);
+}
+
+/* ==========================================================================
+   3D MAGNETIC TILT + LIVE ACTIVITY PILL + CHECKOUT STEPPER
+   ========================================================================== */
+.tilt-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+.tilt-specular-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.24),
+    transparent 55%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.tilt-3d-card:hover .tilt-specular-glow {
+  opacity: 1;
+}
+
+.live-activity-pill {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 1035;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 56, 92, 0.22);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  animation: activitySlideIn 0.45s var(--airbnb-spring);
+}
+
+[data-theme="dark"] .live-activity-pill {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(255, 56, 92, 0.35);
+}
+
+@keyframes activitySlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.checkout-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.checkout-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.checkout-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.checkout-step-dot.current {
+  background: linear-gradient(135deg, #ff385c, #ec4899);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 56, 92, 0.38);
+}
+
+.checkout-step-dot.done {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.checkout-step-line {
+  width: 28px;
+  height: 2px;
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+
+.checkout-step-line.done {
+  background: #10b981;
+}
+
+/* ==========================================================================
+   LUXURY 2026 SIGNATURE MOTION PACK: HERO STAGGER, KEN BURNS, AURORA RIMS
+   ========================================================================== */
+@keyframes heroSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroSlideUp 0.68s var(--airbnb-smooth) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 0.04s; }
+.hero-stagger-2 { animation-delay: 0.12s; }
+.hero-stagger-3 { animation-delay: 0.2s; }
+.hero-stagger-4 { animation-delay: 0.28s; }
+.hero-stagger-5 { animation-delay: 0.36s; }
+
+/* Ambient Ken Burns Zoom cực mượt trên ảnh Hero & Spotlight */
+@keyframes kenBurnsAmbient {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.ken-burns-ambient,
+.spotlight-img {
+  animation: spotlightFade 0.55s var(--airbnb-smooth), kenBurnsAmbient 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Spotlight Crossfade & Live Progress Indicator */
+@keyframes spotlightInfoIn {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.spotlight-info-fade {
+  animation: spotlightInfoIn 0.45s var(--airbnb-smooth);
+}
+
+.spotlight-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+
+@keyframes spotlightProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.spotlight-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6);
+  transform-origin: left center;
+  animation: spotlightProgress 5.5s linear forwards;
+}
+
+.spotlight-progress-fill.paused {
+  animation-play-state: paused;
+}
+
+/* Tactile Spring Bounce khi chọn Địa điểm & Chip lọc */
+@keyframes pillSpringBounce {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.category-pill-btn.active .category-thumb,
+.category-pill-btn.active .category-thumb-icon,
+.filter-chip-btn.active {
+  animation: pillSpringBounce 0.42s var(--airbnb-spring);
+}
+
+/* RoomCard top iridescent aura rim + star twinkle on hover */
+.card-room {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-room::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6, #6366f1);
+  background-size: 200% 100%;
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s var(--airbnb-spring);
+}
+
+.card-room:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+  animation: gradientFlow 3s linear infinite;
+}
+
+.card-room:hover .bi-star-fill {
+  animation: cuteTwinkle 0.6s ease;
+}
+
+/* Animated rainbow rim trên Booking Sticky Card */
+.booking-sticky-box::before {
+  background: linear-gradient(90deg, #ff385c, #ec4899, #8b5cf6, #6366f1, #ff385c);
+  background-size: 240% 100%;
+  animation: gradientFlow 5s linear infinite;
+}
+
+/* Soft breathing glow quanh nút chính .btn-airbnb & .btn-ai */
+@keyframes ctaGlowBreath {
+  0%,
+  100% {
+    box-shadow: 0 6px 20px rgba(255, 56, 92, 0.25);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(255, 56, 92, 0.42);
+  }
+}
+
+.hero-stagger .btn-airbnb {
+  animation: ctaGlowBreath 3.2s ease-in-out infinite;
+}
+
+/* Smooth Spring Entrance cho mọi Bootstrap Modal */
+@keyframes modalSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal.show .modal-dialog {
+  animation: modalSpringIn 0.36s var(--airbnb-spring);
+}
+
+
+
+

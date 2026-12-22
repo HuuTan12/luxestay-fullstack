@@ -1,0 +1,236 @@
+name: luxestay
+
+# ==============================================================================
+# HỆ THỐNG CÁC DỊCH VỤ (SERVICES)
+# ==============================================================================
+services:
+
+  # ----------------------------------------------------------------------------
+  # 1. CƠ SỞ DỮ LIỆU MYSQL 8.0
+  # ----------------------------------------------------------------------------
+  mysql:
+    # Bản image MySQL 8.0 chuẩn từ Docker Hub
+    image: mysql:8.0
+    
+    # Tên hiển thị của container trên Docker Desktop
+    container_name: airbnb_mysql_prod
+    
+    # Luôn tự khởi động lại container nếu bị crash hoặc khi máy tính khởi động lại
+    restart: always
+    
+    # Các biến môi trường thiết lập cho MySQL khi tạo mới
+    environment:
+      # Mật khẩu tài khoản quản trị tối cao (root) của MySQL
+      MYSQL_ROOT_PASSWORD: root
+      
+      # Tên Database sẽ tự động được tạo sẵn khi container chạy lần đầu tiên
+      MYSQL_DATABASE: database_airBNB
+      
+    # Ánh xạ cổng: "Cổng_Máy_Thật_Windows : Cổng_Bên_Trong_Container"
+    # - Bên trong container, MySQL luôn chạy cổng chuẩn 3306.
+    # - Bên ngoài máy thật, ta map ra cổng 3307 để không bị xung đột nếu máy bạn đã cài sẵn MySQL trên cổng 3306.
+    ports:
+      - "3307:3306"
+      
+    # Lưu trữ dữ liệu ra ổ đĩa máy thật (Volume):
+    # - Giúp toàn bộ dữ liệu bảng, tài khoản, đơn đặt phòng KHÔNG bị mất khi tắt/xóa container.
+    volumes:
+      - mysql_data:/var/lib/mysql
+      
+    # Gắn service này vào mạng nội bộ để các container khác có thể kết nối tới
+    networks:
+      - airbnb_network
+
+
+  # ----------------------------------------------------------------------------
+  # 2. BỘ NHỚ ĐỆM REDIS (CACHE & TOKEN BLACKLIST)
+  # ----------------------------------------------------------------------------
+  redis:
+    # Dùng bản Redis 7 nền tảng Alpine siêu nhẹ (chỉ khoảng 30MB)
+    image: redis:7-alpine
+    container_name: airbnb_redis_prod
+    restart: always
+    
+    # Mở cổng 6379 chuẩn của Redis
+    ports:
+      - "6379:6379"
+      
+    # Lưu dữ liệu cache / blacklist tạm thời ra ổ đĩa
+    volumes:
+      - redis_data:/data
+      
+    networks:
+      - airbnb_network
+
+
+  # ----------------------------------------------------------------------------
+  # 3. CÔNG CỤ TÌM KIẾM MỜ ELASTICSEARCH (FUZZY SEARCH CLUSTER)
+  # ----------------------------------------------------------------------------
+  elasticsearch:
+    # Phiên bản Elasticsearch 9.5.3 tương thích với client @elastic/elasticsearch trong dự án
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
+    container_name: airbnb_es_prod
+    restart: always
+    
+    environment:
+      # Chế độ chạy: 1 node duy nhất (không cần tìm kiếm cụm server khác)
+      - discovery.type=single-node
+      
+      # Tắt tính năng bảo mật SSL / Mật khẩu nội bộ để Node.js kết nối HTTP cổng 9200 dễ dàng
+      - xpack.security.enabled=false
+      
+      # GIỚI HẠN BỘ NHỚ RAM (HEAP SIZE):
+      # -Xms512m: Khởi động với 512MB RAM
+      # -Xmx512m: Tối đa chỉ dùng 512MB RAM (Ngăn Elasticsearch ngốn hết RAM làm đơ máy tính)
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      
+    # Mở cổng giao tiếp HTTP REST API của Elasticsearch
+    ports:
+      - "9200:9200"
+      
+    # Lưu các chỉ mục (indexes) tìm kiếm phòng ra ổ đĩa vĩnh viễn
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+      
+    networks:
+      - airbnb_network
+
+  # ----------------------------------------------------------------------------
+  # 3.5. MESSAGE BROKER RABBITMQ (EVENT-DRIVEN & DEAD LETTER QUEUE)
+  # ----------------------------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: airbnb_rabbitmq_prod
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"     # Cổng giao tiếp AMQP cho Node.js
+      - "15672:15672"   # Giao diện quản trị RabbitMQ Dashboard
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - airbnb_network
+
+
+
+  # ----------------------------------------------------------------------------
+  # 4. BACKEND API NODEJS (EXPRESS + PRISMA ORM)
+  # ----------------------------------------------------------------------------
+  api:
+    # Yêu cầu Docker đọc file Dockerfile tại thư mục hiện tại (.) để tự đóng gói mã nguồn
+    build: .
+    container_name: airbnb_api_prod
+    restart: always
+    
+    # Mở cổng 3069 để từ trình duyệt máy tính có thể truy cập http://localhost:3069/swagger
+    ports:
+      - "3069:3069"
+      
+    # CÁC BIẾN MÔI TRƯỜNG TRUYỀN VÀO CHO SERVER NODEJS:
+    environment:
+      # Cổng server Express lắng nghe
+      PORT: 3069
+      
+      # Chuỗi kết nối Database trong mạng Docker:
+      # - mysql://root:root: Tài khoản là 'root', mật khẩu là 'root' (khớp với MYSQL_ROOT_PASSWORD ở trên)
+      # - @mysql:3306: Kết nối tới service có tên là 'mysql' qua cổng nội bộ 3306 (không dùng localhost hay 3307)
+      # - /database_airBNB: Tên cơ sở dữ liệu (khớp với MYSQL_DATABASE ở trên)
+      DATABASE_URL: "mysql://root:root@mysql:3306/database_airBNB"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+      
+      # Kết nối Redis: Tên host chính là tên service 'redis', cổng 6379
+      REDIS_HOST: "redis"
+      REDIS_PORT: 6379
+      
+      # Kết nối Elasticsearch: Trỏ tới tên service 'http://elasticsearch:9200'
+      ELASTICSEARCH_NODE: "http://elasticsearch:9200"
+      
+      # Khóa bí mật dùng để ký và xác thực Access Token (JWT)
+      ACCESS_TOKEN_SECRET: "airbnb_super_access_token_secret_key_2026"
+      
+      # Thời gian sống của Access Token: 15 phút (chuẩn bảo mật cao)
+      ACCESS_TOKEN_EXPIRES: "15m"
+      
+      # Khóa bí mật dùng để ký và xác thực Refresh Token (JWT)
+      REFRESH_TOKEN_SECRET: "airbnb_super_refresh_token_secret_key_2026"
+      
+      # Thời gian sống của Refresh Token: 7 ngày (sau 7 ngày người dùng mới cần đăng nhập lại)
+      REFRESH_TOKEN_EXPIRES: "7d"
+      
+    # THỨ TỰ KHỞI ĐỘNG (DEPENDENCY):
+    # - Báo cho Docker biết: API Node.js chỉ được khởi động SAU KHI 3 dịch vụ dưới đã khởi động xong!
+    depends_on:
+      - mysql
+      - redis
+      - elasticsearch
+      - rabbitmq
+      
+    networks:
+      - airbnb_network
+    
+ # ----------------------------------------------------------------------------
+  # 5. PROMETHEUS (THU THẬP METRICS REAL-TIME)
+  # ----------------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: airbnb_prometheus_prod
+    restart: always
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - airbnb_network
+
+  # ----------------------------------------------------------------------------
+  # 6. GRAFANA (DASHBOARD TRỰC QUAN HÓA HIỆU NĂNG)
+  # ----------------------------------------------------------------------------
+  grafana:
+    image: grafana/grafana:latest
+    container_name: airbnb_grafana_prod
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      
+    depends_on:
+      - prometheus
+    networks:
+      - airbnb_network
+
+# ==============================================================================
+# KHAI BÁO CÁC Ổ ĐĨA LƯU TRỮ VĨNH VIỄN (PERSISTENT VOLUMES)
+# ==============================================================================
+volumes:
+  mysql_data: # Ổ đĩa lưu toàn bộ bảng và dữ liệu của MySQL
+  redis_data: # Ổ đĩa lưu cache của Redis
+  es_data:    # Ổ đĩa lưu các chỉ mục tìm kiếm của Elasticsearch
+  rabbitmq_data:
+  prometheus_data:
+  grafana_data:
+
+ 
+
+
+# ==============================================================================
+# MẠNG NỘI BỘ DOCKER (DOCKER BRIDGE NETWORK)
+# ==============================================================================
+networks:
+  airbnb_network:
+    # Driver bridge giúp tạo một mạng ảo độc lập, cho phép 4 container gọi nhau bằng TÊN SERVICE
+    driver: bridge
+  
+
+
