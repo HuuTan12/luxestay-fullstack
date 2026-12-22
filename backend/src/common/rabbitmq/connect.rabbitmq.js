@@ -71,7 +71,7 @@ export async function getRabbitChannel() {
 
   connectingPromise = (async () => {
     try {
-      const conn = await amqplib.connect(RABBITMQ_URL);
+      const conn = await amqplib.connect(RABBITMQ_URL, { timeout: 1000 });
       conn.on("error", (err) => {
         console.error("❌ RabbitMQ connection error:", err.message);
       });

@@ -1,15 +1,24 @@
 import { Client } from "@elastic/elasticsearch";
 import { ELASTICSEARCH_NODE } from "../constants/app.constants.js";
 
-const elasticClient = new Client({
-    node:ELASTICSEARCH_NODE,
-})
+const isTest = process.env.NODE_ENV === "test";
 
-try {
-    const info = await elasticClient.info();
+const elasticClient = new Client({
+  node: ELASTICSEARCH_NODE,
+  maxRetries: isTest ? 0 : 1,
+  requestTimeout: isTest ? 1000 : 3000,
+});
+
+if (!isTest) {
+  try {
+    const info = await elasticClient.info(
+      {},
+      { maxRetries: 0, requestTimeout: 1500 }
+    );
     console.log(`✅ Kết nối Elasticsearch thành công: ${info.version.number}`);
-} catch (error) {
+  } catch (error) {
     console.error("❌ Kết nối Elasticsearch thất bại:", error.message);
+  }
 }
 
-export default elasticClient
+export default elasticClient;

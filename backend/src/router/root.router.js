@@ -25,6 +25,19 @@ rootRouter.use("/payment", paymentRouter);
 rootRouter.use("/ai", aiRouter);
 rootRouter.use("/voucher", voucherRouter);
 
+const withTimeout = (promise, ms = 1000) => {
+  let timer;
+  return Promise.race([
+    Promise.resolve(promise)
+      .catch(() => false)
+      .finally(() => clearTimeout(timer)),
+    new Promise((resolve) => {
+      timer = setTimeout(() => resolve(false), ms);
+      timer.unref?.();
+    }),
+  ]);
+};
+
 // Kiểm tra tình trạng MySQL, Redis, Elasticsearch, RabbitMQ (DevOps Healthcheck)
 rootRouter.get("/health", async (req, res) => {
   const services = {
@@ -34,22 +47,34 @@ rootRouter.get("/health", async (req, res) => {
     rabbitmq: "down",
   };
 
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    services.mysql = "up";
-  } catch {}
-
-  try {
-    if ((await redis.ping()) === "PONG") services.redis = "up";
-  } catch {}
-
-  try {
-    if (await elasticClient.ping()) services.elasticsearch = "up";
-  } catch {}
-
-  if (await checkRabbitHealth()) {
-    services.rabbitmq = "up";
-  }
+  await Promise.all([
+    withTimeout(
+      prisma.$queryRaw`SELECT 1`.then(() => {
+        services.mysql = "up";
+      }),
+      2500
+    ),
+    withTimeout(
+      redis.ping().then((pong) => {
+        if (pong === "PONG") services.redis = "up";
+      }),
+      2000
+    ),
+    withTimeout(
+      elasticClient
+        .ping({}, { maxRetries: 0, requestTimeout: 800 })
+        .then((ok) => {
+          if (ok) services.elasticsearch = "up";
+        }),
+      1000
+    ),
+    withTimeout(
+      checkRabbitHealth().then((ok) => {
+        if (ok) services.rabbitmq = "up";
+      }),
+      1000
+    ),
+  ]);
 
   const isHealthy = services.mysql === "up" && services.redis === "up";
   return res.status(isHealthy ? 200 : 503).json({
