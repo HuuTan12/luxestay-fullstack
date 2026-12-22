@@ -12,6 +12,7 @@ export const authLimiter = rateLimit({
   limit: 10, // Tối đa 10 requests / 15 phút
   standardHeaders: true, // Trả về header chuẩn `RateLimit-*` (Limit, Remaining, Reset)
   legacyHeaders: false, // Tắt header cũ `X-RateLimit-*`
+  passOnStoreError: true,
   store: new RedisStore({
     sendCommand: (...args) => redis.call(...args),
     prefix: "rl:auth:", // Key lưu trên Redis: rl:auth:<ip>
@@ -33,6 +34,8 @@ export const globalLimiter = rateLimit({
   limit: 200, // Tối đa 200 requests / 15 phút
   standardHeaders: true,
   legacyHeaders: false,
+  passOnStoreError: true,
+  skip: (req) => req.path === "/health",
   store: new RedisStore({
     sendCommand: (...args) => redis.call(...args),
     prefix: "rl:global:",
@@ -50,6 +53,7 @@ export const aiLimiter = rateLimit({
   limit: 20,
   standardHeaders: true,
   legacyHeaders: false,
+  passOnStoreError: true,
   store: new RedisStore({
     sendCommand: (...args) => redis.call(...args),
     prefix: "rl:ai:",
