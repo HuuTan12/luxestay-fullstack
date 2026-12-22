@@ -9,7 +9,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 10000,
+  timeout: 30000,
 });
 
 // Biến cờ & hàng đợi chống gọi trùng /refresh-token khi nhiều API cùng báo 401 một lúc

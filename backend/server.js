@@ -23,6 +23,7 @@ import prisma from "./src/common/prisma/connect.prisma.js";
 import redis from "./src/common/redis/connect.redis.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // 1. Bảo mật HTTP Headers (Helmet)
 app.use(

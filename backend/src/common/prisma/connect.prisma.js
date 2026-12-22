@@ -3,14 +3,35 @@ import { PrismaClient } from "@prisma/client";
 import { DATABASE_URL } from "../constants/app.constants.js";
 
 const dbUrl = new URL(DATABASE_URL);
+const sslParam = dbUrl.searchParams.get("ssl");
+const sslMode =
+  dbUrl.searchParams.get("ssl-mode") || dbUrl.searchParams.get("sslmode");
+
+let sslConfig;
+if (sslParam) {
+  try {
+    sslConfig = JSON.parse(sslParam);
+  } catch {
+    sslConfig = sslParam === "false" ? false : { rejectUnauthorized: false };
+  }
+} else if (sslMode && sslMode.toUpperCase() !== "DISABLED") {
+  sslConfig = {
+    rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED === "true",
+  };
+} else if (process.env.MYSQL_SSL === "true") {
+  sslConfig = {
+    rejectUnauthorized: process.env.MYSQL_SSL_REJECT_UNAUTHORIZED === "true",
+  };
+}
 
 const adapter = new PrismaMariaDb({
   host: dbUrl.hostname,
-  user: dbUrl.username,
-  password: dbUrl.password,
+  user: decodeURIComponent(dbUrl.username),
+  password: decodeURIComponent(dbUrl.password),
   database: dbUrl.pathname.slice(1),
   port: Number(dbUrl.port) || 3307,
   allowPublicKeyRetrieval: true,
+  ...(sslConfig !== undefined ? { ssl: sslConfig } : {}),
 });
 
 export const prisma = new PrismaClient({

@@ -1,14 +1,26 @@
 import Redis from "ioredis";
-import { REDIS_HOST, REDIS_PORT } from "../constants/app.constants.js";
+import {
+  REDIS_HOST,
+  REDIS_PASSWORD,
+  REDIS_PORT,
+  REDIS_URL,
+} from "../constants/app.constants.js";
 
-export const redis = new Redis({
-  host: REDIS_HOST,
-  port: REDIS_PORT,
-  retryStrategy(times) {
-    const delay = Math.min(times * 50, 2000);
-    return delay;
-  },
-});
+const retryStrategy = (times) => Math.min(times * 50, 2000);
+
+export const redis = REDIS_URL
+  ? new Redis(REDIS_URL, {
+      retryStrategy,
+      ...(REDIS_URL.startsWith("rediss://")
+        ? { tls: { rejectUnauthorized: false } }
+        : {}),
+    })
+  : new Redis({
+      host: REDIS_HOST,
+      port: REDIS_PORT,
+      ...(REDIS_PASSWORD ? { password: REDIS_PASSWORD } : {}),
+      retryStrategy,
+    });
 
 redis.on("connect", () => {
   console.log(" ✅Kết nối redis thành công");

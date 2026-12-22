@@ -9,8 +9,10 @@ export const DATABASE_URL =
   "mysql://root:root@localhost:3307/database_airBNB";
 
 // Redis Cache & Rate Limit
+export const REDIS_URL = process.env.REDIS_URL || "";
 export const REDIS_HOST = process.env.REDIS_HOST || "127.0.0.1";
 export const REDIS_PORT = Number(process.env.REDIS_PORT) || 6379;
+export const REDIS_PASSWORD = process.env.REDIS_PASSWORD || undefined;
 
 // Elasticsearch
 export const ELASTICSEARCH_NODE =
