@@ -8,17 +8,27 @@ import {
 
 const retryStrategy = (times) => Math.min(times * 50, 2000);
 
-export const redis = REDIS_URL
-  ? new Redis(REDIS_URL, {
+const normalizedRedisUrl = REDIS_URL.trim()
+  .replace(/^['"]|['"]$/g, "")
+  .replace(/^redis:\/\/([^@]*@[^/]*\.upstash\.io)/i, "rediss://$1");
+
+const useTls =
+  normalizedRedisUrl.startsWith("rediss://") ||
+  normalizedRedisUrl.includes(".upstash.io") ||
+  process.env.REDIS_TLS === "true";
+
+export const redis = normalizedRedisUrl
+  ? new Redis(normalizedRedisUrl, {
       retryStrategy,
-      ...(REDIS_URL.startsWith("rediss://")
-        ? { tls: { rejectUnauthorized: false } }
-        : {}),
+      ...(useTls ? { tls: { rejectUnauthorized: false } } : {}),
     })
   : new Redis({
       host: REDIS_HOST,
       port: REDIS_PORT,
       ...(REDIS_PASSWORD ? { password: REDIS_PASSWORD } : {}),
+      ...(process.env.REDIS_TLS === "true"
+        ? { tls: { rejectUnauthorized: false } }
+        : {}),
       retryStrategy,
     });
 
