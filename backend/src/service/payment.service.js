@@ -117,9 +117,14 @@ export const paymentService = {
     const secureHash = signParams(gatewayParams);
     const query = Object.entries(gatewayParams).map(([k, v]) => `${k}=${v}`).join("&");
 
+    let frontendOrigin = "http://localhost:5173";
+    try {
+      frontendOrigin = new URL(VNP_RETURN_URL).origin;
+    } catch {}
+
     return {
       mode: "VIETQR_SIMULATOR",
-      paymentUrl: `http://localhost:5173/payment-gateway?${query}&vnp_SecureHash=${secureHash}`,
+      paymentUrl: `${frontendOrigin}/payment-gateway?${query}&vnp_SecureHash=${secureHash}`,
       amountVND,
       expiresAt,
       expiresIn: PAYMENT_TTL_SECONDS,
