@@ -17,6 +17,16 @@
 
 > Nền tảng đặt phòng nghỉ dưỡng Fullstack thiết kế theo chuẩn kiến trúc doanh nghiệp (**Event-Driven, Distributed Concurrency Control, Production Security & Full Observability**).
 
+### 🌐 Live Deployment & Demo
+
+| Thành phần | Đường dẫn | Nền tảng |
+| :--- | :--- | :--- |
+| **Live Web App (Frontend)** | https://luxestay-hospitality.vercel.app | Vercel |
+| **Backend API Healthcheck** | https://luxestay-fullstack.onrender.com/api/health | Render (Docker) |
+| **Interactive API Docs (Swagger)** | https://luxestay-fullstack.onrender.com/swagger | Render (OpenAPI 3.0) |
+
+> *Lưu ý khi trải nghiệm bản Live: Backend sử dụng gói Free của Render nên có thể mất ~20–40 giây để khởi động lại ở request đầu tiên sau 15 phút không hoạt động.*
+
 ---
 
 ## 📂 CẤU TRÚC MONOREPO (REPOSITORY STRUCTURE)
