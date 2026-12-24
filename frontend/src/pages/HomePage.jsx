@@ -78,7 +78,9 @@ function HomePage() {
         if (!keyword) setAllRooms(rooms);
       } catch (err) {
         console.error(err);
-        setError("Không thể kết nối tới Backend! Hãy kiểm tra server Node.js đã bật chưa.");
+        setError(
+          "Máy chủ đang khởi động hoặc tạm gián đoạn kết nối. Vui lòng đợi vài giây rồi tải lại trang!"
+        );
       } finally {
         setLoading(false);
       }

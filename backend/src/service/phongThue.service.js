@@ -1,11 +1,15 @@
 import elasticClient from "../common/elasticsearch/connect.elastic.js";
+import { getOrSetListCache } from "../common/helpers/cache.helper.js";
 import {
   BadRequestException,
   NotFoundException,
 } from "../common/helpers/error.helpers.js";
 import prisma from "../common/prisma/connect.prisma.js";
+import {
+  ROUTING_KEYS,
+  publishEvent,
+} from "../common/rabbitmq/connect.rabbitmq.js";
 import redis from "../common/redis/connect.redis.js";
-import { ROUTING_KEYS, publishEvent } from "../common/rabbitmq/connect.rabbitmq.js";
 
 // Hằng số cấu hình Cache Redis & Elasticsearch Index
 const PHONG_CACHE_KEY = "phong:list";
@@ -13,35 +17,18 @@ const PHONG_CACHE_TTL = 3600; // Lưu cache trong 1 tiếng (3600 giây)
 const ELASTIC_INDEX = "airbnb_phong"; // Tên index tìm kiếm trong Elasticsearch
 
 export const phongThueService = {
-  // 1. LẤY TẤT CẢ PHÒNG THUÊ (Áp dụng Cache-Aside Pattern với Redis)
-
+  // 1. LẤY TẤT CẢ PHÒNG THUÊ (Áp dụng Cache-Aside Pattern với Redis fail-open)
   async getAll() {
-    // Bước 1: Hỏi Redis xem danh sách phòng đã được cache sẵn chưa
-    const checkCacheData = await redis.get(PHONG_CACHE_KEY);
-    if (checkCacheData) {
-      console.log("⚡ Cache HIT: Lấy danh sách phòng từ Redis (siêu tốc 1ms)");
-      return JSON.parse(checkCacheData);
-    }
-
-    // Bước 2: Cache MISS -> truy vấn danh sách phòng từ MySQL
-    const listPhong = await prisma.phong.findMany({
-      include: {
-        viTri: true, // JOIN bảng ViTri để lấy kèm tên tỉnh thành, quốc gia
-      },
-      orderBy: {
-        id: "desc", // Sắp xếp phòng mới nhất lên đầu
-      },
-    });
-
-    // Bước 3: Ghi kết quả vào Redis với TTL 1 tiếng để các request sau dùng lại
-    await redis.setex(
-      PHONG_CACHE_KEY,
-      PHONG_CACHE_TTL,
-      JSON.stringify(listPhong),
+    return getOrSetListCache(PHONG_CACHE_KEY, PHONG_CACHE_TTL, () =>
+      prisma.phong.findMany({
+        include: {
+          viTri: true, // JOIN bảng ViTri để lấy kèm tên tỉnh thành, quốc gia
+        },
+        orderBy: {
+          id: "desc", // Sắp xếp phòng mới nhất lên đầu
+        },
+      }),
     );
-    console.log("🚀 Danh sách phòng đã được cache thành công vào Redis");
-
-    return listPhong;
   },
   // 2. LẤY CHI TIẾT PHÒNG THEO ID
 
@@ -310,7 +297,7 @@ export const phongThueService = {
         },
       });
 
-            // Bóc tách mảng ID trúng khớp theo thứ tự điểm cao -> thấp của Elasticsearch
+      // Bóc tách mảng ID trúng khớp theo thứ tự điểm cao -> thấp của Elasticsearch
       const ids = response.hits.hits.map((hit) => hit._source.id);
       if (ids.length === 0) return [];
 
@@ -372,7 +359,7 @@ export const phongThueService = {
     if (ngayDen || ngayDi) {
       if (!ngayDen || !ngayDi) {
         throw new BadRequestException(
-          "Vui lòng chọn đầy đủ cả ngày nhận phòng và ngày trả phòng"
+          "Vui lòng chọn đầy đủ cả ngày nhận phòng và ngày trả phòng",
         );
       }
       checkIn = new Date(ngayDen);
@@ -381,7 +368,9 @@ export const phongThueService = {
         throw new BadRequestException("Định dạng ngày không hợp lệ");
       }
       if (checkIn >= checkOut) {
-        throw new BadRequestException("Ngày trả phòng phải sau ngày nhận phòng");
+        throw new BadRequestException(
+          "Ngày trả phòng phải sau ngày nhận phòng",
+        );
       }
     }
 

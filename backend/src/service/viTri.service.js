@@ -1,3 +1,4 @@
+import { getOrSetListCache } from "../common/helpers/cache.helper.js";
 import {
   BadRequestException,
   NotFoundException,
@@ -9,24 +10,15 @@ const CACHE_TTL = 3600; // Thời gian lưu cache 1 giờ (3600 giây)
 const VI_TRI_CACHE_KEY = "vi_tri_list";
 
 export const viTriService = {
-  // 1. Lấy tất cả vị trí (Cache-Aside Pattern với Redis)
+  // 1. Lấy tất cả vị trí (Cache-Aside Pattern với Redis fail-open)
   async findAll() {
-    // Bước 1: Kiểm tra dữ liệu trên Redis trước
-    const checkRedis = await redis.get(VI_TRI_CACHE_KEY);
-    if (checkRedis) {
-      return JSON.parse(checkRedis);
-    }
-
-    // Bước 2: Cache MISS -> truy vấn từ MySQL
-    const listviTri = await prisma.viTri.findMany({
-      orderBy: {
-        id: "desc",
-      },
-    });
-
-    // Bước 3: Lưu kết quả vào Redis theo TTL cấu hình
-    await redis.setex(VI_TRI_CACHE_KEY, CACHE_TTL, JSON.stringify(listviTri));
-    return listviTri;
+    return getOrSetListCache(VI_TRI_CACHE_KEY, CACHE_TTL, () =>
+      prisma.viTri.findMany({
+        orderBy: {
+          id: "desc",
+        },
+      }),
+    );
   },
 
   // 2. Lấy chi tiết vị trí theo ID

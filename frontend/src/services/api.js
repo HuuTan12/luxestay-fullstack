@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "/api";
+const BASE_URL = (import.meta.env.VITE_API_URL || "/api")
+  .trim()
+  .replace(/\/+$/, "");
 
 const api = axios.create({
   // Dùng Vite Proxy (/api -> http://localhost:3069) để mở trên điện thoại/Tunnel không bị lỗi CORS hay localhost
@@ -9,7 +11,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 30000,
+  timeout: 65000,
 });
 
 // Biến cờ & hàng đợi chống gọi trùng /refresh-token khi nhiều API cùng báo 401 một lúc
@@ -33,7 +35,7 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // 2. Response Interceptor: Tự động làm mới Token khi gặp 401 (Silent Refresh + Queue)
@@ -42,11 +44,18 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     const status = error.response?.status;
-    const skipRefresh = ["/auth/login", "/auth/signin", "/auth/refresh-token"].some((path) =>
-      originalRequest?.url?.includes(path)
-    );
+    const skipRefresh = [
+      "/auth/login",
+      "/auth/signin",
+      "/auth/refresh-token",
+    ].some((path) => originalRequest?.url?.includes(path));
 
-        if (status === 401 && originalRequest && !originalRequest._retry && !skipRefresh) {
+    if (
+      status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !skipRefresh
+    ) {
       const hasSession =
         Boolean(localStorage.getItem("user")) ||
         Boolean(localStorage.getItem("accessToken"));
@@ -72,7 +81,7 @@ api.interceptors.response.use(
         const res = await axios.post(
           `${BASE_URL}/auth/refresh-token`,
           fallbackRefresh ? { refreshToken: fallbackRefresh } : {},
-          { withCredentials: true }
+          { withCredentials: true },
         );
 
         const { accessToken } = res.data?.content || {};
@@ -97,7 +106,7 @@ api.interceptors.response.use(
       }
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
