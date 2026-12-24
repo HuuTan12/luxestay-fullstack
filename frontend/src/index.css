@@ -20,9 +20,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   font-family: var(--font-ui);
   font-optical-sizing: auto;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -260,10 +262,10 @@ h6,
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 5px;
+  padding: 6px 9px;
   border-radius: 9999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #475569;
   text-decoration: none;
@@ -296,9 +298,9 @@ h6,
 
 .header-search-wrap {
   position: relative;
-  flex: 1 1 420px;
-  min-width: 310px;
-  max-width: 680px;
+  flex: 1 1 200px;
+  min-width: 150px;
+  max-width: 480px;
 }
 
 .header-search-wrap .form-control {
@@ -372,9 +374,9 @@ h6,
 }
 
 .header-auth-ghost {
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: 9999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #0f172a;
   text-decoration: none;
@@ -477,8 +479,8 @@ h6,
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 9999px;
-  min-height: 48px;
-  padding: 5px 7px 5px 20px;
+  min-height: 44px;
+  padding: 4px 6px 4px 16px;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
   transition:
     transform 0.28s var(--airbnb-smooth),
@@ -563,10 +565,10 @@ h6,
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 9999px;
-  padding: 5px 6px 5px 14px;
+  padding: 4px 5px 4px 11px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   transition:
@@ -2607,6 +2609,32 @@ h6,
   color: #f1f5f9 !important;
 }
 
+[data-theme="dark"] .bg-white:not(img) {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  color: #f1f5f9 !important;
+}
+
+.ai-bubble-bot {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .ai-bubble-bot {
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.ai-modal-footer {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .ai-modal-footer {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
 [data-theme="dark"] .badge.bg-white {
   background: rgba(15, 23, 42, 0.88) !important;
   color: #f8fafc !important;
@@ -3305,6 +3333,40 @@ label[for="avatar-upload"]:hover i {
 
 .modal.show .modal-dialog {
   animation: modalSpringIn 0.36s var(--airbnb-spring);
+}
+
+@media (max-width: 1440px) {
+  .header-nav-link {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .header-auth-ghost {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-logo-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 11px !important;
+  }
+
+  .brand-logo-text {
+    font-size: 1.15rem !important;
+  }
+
+  .wishlist-header-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .account-pill {
+    padding: 3px 4px 3px 8px;
+    gap: 6px;
+  }
 }
 
 

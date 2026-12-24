@@ -184,9 +184,9 @@ const Header = () => {
         sticky="top"
         className={`header-glass ${isScrolled ? "header-scrolled" : ""}`}
       >
-        <Container fluid className="px-3 px-xl-4 gap-2 gap-xl-3" style={{ maxWidth: "1640px" }}>
+        <Container fluid className="px-2 px-sm-3 px-xxl-4 gap-2 flex-nowrap" style={{ maxWidth: "1600px" }}>
           {/* 1. LOGO LUXESTAY + MENU ĐA TẦNG */}
-          <div className="d-flex align-items-center gap-1 gap-xl-2 flex-shrink-0">
+          <div className="d-flex align-items-center gap-1 gap-xxl-2 flex-shrink-0">
             <Link
               to="/"
               onClick={() => {
@@ -197,13 +197,13 @@ const Header = () => {
             >
               <span
                 className="brand-logo-icon"
-                style={{ width: "44px", height: "44px", borderRadius: "14px" }}
+                style={{ width: "42px", height: "42px", borderRadius: "13px" }}
               >
                 <BrandMarkSvg />
               </span>
               <span className="brand-wordmark">
-                <span className="brand-logo-text fs-4">LuxeStay</span>
-                <span className="brand-logo-sub">PREMIER HOSPITALITY</span>
+                <span className="brand-logo-text">LuxeStay</span>
+                <span className="brand-logo-sub d-none d-sm-block">PREMIER HOSPITALITY</span>
               </span>
             </Link>
 
@@ -474,7 +474,7 @@ const Header = () => {
           </div>
 
           {/* 3. CỤM CÔNG CỤ DOANH NGHIỆP GỌN TRÊN 1 HÀNG */}
-          <Nav className="align-items-center gap-2 ms-auto flex-shrink-0 flex-row">
+          <Nav className="align-items-center gap-1 gap-sm-2 ms-auto flex-shrink-0 flex-row">
             {/* Nút Dark/Light Mode */}
             <button
               type="button"
@@ -505,7 +505,10 @@ const Header = () => {
                 title="Language & Currency"
               >
                 <i className="bi bi-globe text-airbnb me-1"></i>
-                <span>{lang.toUpperCase()} · {currency === "VND" ? "₫" : "$"}</span>
+                <span>
+                  {lang.toUpperCase()}
+                  <span className="d-none d-sm-inline"> · {currency === "VND" ? "₫" : "$"}</span>
+                </span>
               </Dropdown.Toggle>
 
               <Dropdown.Menu className="dropdown-menu-pro mt-3" style={{ minWidth: "260px" }}>
@@ -632,7 +635,7 @@ const Header = () => {
             {/* Nút Trợ lý AI */}
             <Button
               onClick={() => setShowAI(true)}
-              className="btn-ai d-flex align-items-center gap-2 px-3 py-2"
+              className="btn-ai d-flex align-items-center gap-1 gap-sm-2 px-2 px-sm-3 py-2"
             >
               <i className="bi bi-stars ai-sparkle-icon"></i>
               <span className="small d-none d-sm-inline">{t.nav.aiBtn}</span>
@@ -650,11 +653,11 @@ const Header = () => {
             )}
 
             {!user && (
-              <div className="d-none d-sm-flex align-items-center gap-2">
-                <Link to="/login" className="header-auth-ghost d-none d-xxl-inline-flex">
+              <div className="d-none d-sm-flex align-items-center gap-1 gap-xxl-2">
+                <Link to="/login" className="header-auth-ghost d-none d-xl-inline-flex">
                   {t.nav.login}
                 </Link>
-                <Link to="/register" className="btn btn-airbnb px-3 py-2 text-decoration-none small">
+                <Link to="/register" className="btn btn-airbnb px-2 px-sm-3 py-2 text-decoration-none small text-nowrap">
                   {t.nav.register}
                 </Link>
               </div>

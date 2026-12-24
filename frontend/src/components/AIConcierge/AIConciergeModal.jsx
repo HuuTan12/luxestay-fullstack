@@ -111,7 +111,7 @@ function AIConciergeModal({ show, onHide }) {
             >
               <div
                 className={`p-3 rounded-4 shadow-sm small ${
-                  msg.role === "user" ? "text-white" : "bg-white text-dark border"
+                  msg.role === "user" ? "text-white" : "ai-bubble-bot"
                 }`}
                 style={{
                   maxWidth: "85%",
@@ -167,7 +167,7 @@ function AIConciergeModal({ show, onHide }) {
         </div>
       </Modal.Body>
 
-      <Modal.Footer className="border-top bg-white p-3">
+      <Modal.Footer className="border-top ai-modal-footer p-3">
         <Form
           onSubmit={(e) => {
             e.preventDefault();
