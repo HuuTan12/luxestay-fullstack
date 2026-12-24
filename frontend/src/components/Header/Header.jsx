@@ -368,6 +368,7 @@ const Header = () => {
                   }}
                   className="btn btn-sm border-0 text-muted p-1 me-1"
                   title={t.nav.clearSearch}
+                  aria-label={t.nav.clearSearch}
                 >
                   <i className="bi bi-x-lg"></i>
                 </button>
@@ -378,6 +379,7 @@ const Header = () => {
                 onClick={handleVoiceSearch}
                 className={`voice-btn me-1 ${isListening ? "listening" : ""}`}
                 title={isListening ? t.nav.voiceListening : t.nav.voiceTitle}
+                aria-label={t.nav.voiceTitle}
               >
                 <i className={`bi ${isListening ? "bi-mic-fill" : "bi-mic"}`}></i>
               </button>
@@ -387,6 +389,7 @@ const Header = () => {
                 className="search-icon-btn"
                 style={{ width: "40px", height: "40px" }}
                 title="Search"
+                aria-label="Tìm kiếm"
               >
                 <i className="bi bi-search" style={{ fontSize: "15px" }}></i>
               </button>
@@ -493,7 +496,8 @@ const Header = () => {
             {/* Dropdown Cài đặt Ngôn ngữ + Tiền tệ + Hotline */}
             <Dropdown align="end">
               <Dropdown.Toggle
-                as="div"
+                as="button"
+                type="button"
                 className="wishlist-header-btn fw-bold"
                 style={{
                   width: "auto",
@@ -503,6 +507,7 @@ const Header = () => {
                   cursor: "pointer",
                 }}
                 title="Language & Currency"
+                aria-label="Language & Currency"
               >
                 <i className="bi bi-globe text-airbnb me-1"></i>
                 <span>
@@ -557,10 +562,12 @@ const Header = () => {
             {/* Chuông Thông báo & Ưu đãi */}
             <Dropdown align="end" className="d-none d-sm-block">
               <Dropdown.Toggle
-                as="div"
+                as="button"
+                type="button"
                 className="wishlist-header-btn"
                 style={{ cursor: "pointer" }}
                 title={t.enterprise.notificationsTitle}
+                aria-label={t.enterprise.notificationsTitle}
               >
                 <i className="bi bi-bell-fill"></i>
                 <span className="wishlist-count-badge">3</span>
@@ -635,6 +642,7 @@ const Header = () => {
             {/* Nút Trợ lý AI */}
             <Button
               onClick={() => setShowAI(true)}
+              aria-label={t.nav.aiBtn}
               className="btn-ai d-flex align-items-center gap-1 gap-sm-2 px-2 px-sm-3 py-2"
             >
               <i className="bi bi-stars ai-sparkle-icon"></i>
@@ -665,7 +673,12 @@ const Header = () => {
 
             {/* Menu Tài khoản */}
             <Dropdown align="end">
-              <Dropdown.Toggle as="div" className="account-pill">
+              <Dropdown.Toggle
+                as="button"
+                type="button"
+                aria-label="Account menu"
+                className="account-pill"
+              >
                 <i className="bi bi-list fs-5 text-muted account-menu-icon"></i>
 
                 {user ? (
@@ -880,10 +893,16 @@ const Header = () => {
               onClick={handleVoiceSearch}
               className={`voice-btn me-1 ${isListening ? "listening" : ""}`}
               title={t.nav.voiceTitle}
+              aria-label={t.nav.voiceTitle}
             >
               <i className={`bi ${isListening ? "bi-mic-fill" : "bi-mic"}`}></i>
             </button>
-            <button type="submit" className="search-icon-btn" title="Search">
+            <button
+              type="submit"
+              className="search-icon-btn"
+              title="Search"
+              aria-label="Tìm kiếm"
+            >
               <i className="bi bi-search" style={{ fontSize: "13px" }}></i>
             </button>
           </Form>
@@ -951,6 +970,7 @@ const Header = () => {
                     onClick={() => removeWishlistRoom(room.id)}
                     className="btn btn-sm btn-outline-danger rounded-circle flex-shrink-0"
                     title="Remove"
+                    aria-label={`Xóa ${room.tenPhong} khỏi yêu thích`}
                   >
                     <i className="bi bi-trash"></i>
                   </button>

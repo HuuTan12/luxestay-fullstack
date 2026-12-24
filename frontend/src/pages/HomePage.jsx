@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Container, Row, Col, Alert, Button, Badge } from "react-bootstrap";
 import { useSearchParams } from "react-router-dom";
 import { viTriService } from "../services/viTri.service.js";
@@ -6,15 +6,16 @@ import { phongThueService } from "../services/phongThue.service.js";
 import RoomCard from "../components/RoomCard/RoomCard.jsx";
 import RoomSkeletonGrid from "../components/Home/RoomSkeletonGrid.jsx";
 import HeroSection from "../components/Home/HeroSection.jsx";
-import ExperienceBento from "../components/Home/ExperienceBento.jsx";
-import ShowcaseCarousel from "../components/Home/ShowcaseCarousel.jsx";
-import PerksCarousel from "../components/Home/PerksCarousel.jsx";
-import EditorialHighlights from "../components/Home/EditorialHighlights.jsx";
 import DestinationMarquee from "../components/Home/DestinationMarquee.jsx";
-import GuestStoriesAndHost from "../components/Home/GuestStoriesAndHost.jsx";
 import Reveal from "../components/common/Reveal.jsx";
-import AIConciergeModal from "../components/AIConcierge/AIConciergeModal.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+
+const ExperienceBento = lazy(() => import("../components/Home/ExperienceBento.jsx"));
+const ShowcaseCarousel = lazy(() => import("../components/Home/ShowcaseCarousel.jsx"));
+const PerksCarousel = lazy(() => import("../components/Home/PerksCarousel.jsx"));
+const EditorialHighlights = lazy(() => import("../components/Home/EditorialHighlights.jsx"));
+const GuestStoriesAndHost = lazy(() => import("../components/Home/GuestStoriesAndHost.jsx"));
+const AIConciergeModal = lazy(() => import("../components/AIConcierge/AIConciergeModal.jsx"));
 
 const QUICK_AMENITIES = [
   { key: "hoBoi", label: "Hồ bơi riêng", icon: "bi-water" },
@@ -491,7 +492,7 @@ function HomePage() {
 
       {/* 3. CÁC SECTION LUXESTAY ĐỒNG BỘ MÀU SẮC */}
       {showLandingSections && (
-        <>
+        <Suspense fallback={null}>
           <ExperienceBento onSelectExperience={handleSelectExperience} />
           <ShowcaseCarousel phongList={allRooms.length ? allRooms : phongList} />
           <PerksCarousel
@@ -503,10 +504,14 @@ function HomePage() {
             onExploreAll={scrollToCatalog}
           />
           <GuestStoriesAndHost />
-        </>
+        </Suspense>
       )}
 
-      <AIConciergeModal show={showAI} onHide={() => setShowAI(false)} />
+      {showAI && (
+        <Suspense fallback={null}>
+          <AIConciergeModal show={showAI} onHide={() => setShowAI(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

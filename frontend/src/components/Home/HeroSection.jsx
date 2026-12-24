@@ -131,8 +131,12 @@ function HeroSection({
             <div className="hero-mosaic-grid hero-stagger hero-stagger-3">
               <div className="hero-mosaic-card tall shine-card float-slow">
                 <img
-                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=85"
+                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=720&q=80"
                   alt="Private Pool Villa"
+                  width="720"
+                  height="540"
+                  fetchPriority="high"
+                  decoding="async"
                   className="ken-burns-ambient"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
@@ -153,8 +157,12 @@ function HeroSection({
 
               <div className="hero-mosaic-card short shine-card float-slow-delayed">
                 <img
-                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80"
+                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=520&q=75"
                   alt="City Penthouse"
+                  width="520"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = DEFAULT_ROOM_IMAGE;
@@ -168,8 +176,12 @@ function HeroSection({
 
               <div className="hero-mosaic-card short shine-card float-slow">
                 <img
-                  src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80"
+                  src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=520&q=75"
                   alt="Phu Quoc Oceanfront"
+                  width="520"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = DEFAULT_ROOM_IMAGE;
@@ -189,8 +201,12 @@ function HeroSection({
         {/* THANH LỌC NHANH */}
         <Form onSubmit={handleSubmit} className="airbnb-filter-bar mt-2">
           <div className="airbnb-filter-cell">
-            <label className="airbnb-filter-label">{t.hero.cityLabel}</label>
+            <label htmlFor="hero-city" className="airbnb-filter-label">
+              {t.hero.cityLabel}
+            </label>
             <Form.Select
+              id="hero-city"
+              aria-label={t.hero.cityLabel}
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
               className="airbnb-filter-select"
@@ -207,10 +223,11 @@ function HeroSection({
           <div className="airbnb-filter-divider d-none d-xl-block"></div>
 
           <div className="airbnb-filter-cell">
-            <label className="airbnb-filter-label">
+            <label htmlFor="hero-checkin" className="airbnb-filter-label">
               {lang === "en" ? "Check-in" : "Nhận phòng"}
             </label>
             <Form.Control
+              id="hero-checkin"
               type="date"
               min={todayStr}
               value={ngayDen}
@@ -226,10 +243,11 @@ function HeroSection({
           <div className="airbnb-filter-divider d-none d-xl-block"></div>
 
           <div className="airbnb-filter-cell">
-            <label className="airbnb-filter-label">
+            <label htmlFor="hero-checkout" className="airbnb-filter-label">
               {lang === "en" ? "Check-out" : "Trả phòng"}
             </label>
             <Form.Control
+              id="hero-checkout"
               type="date"
               min={ngayDen || todayStr}
               value={ngayDi}
@@ -241,8 +259,12 @@ function HeroSection({
           <div className="airbnb-filter-divider d-none d-xl-block"></div>
 
           <div className="airbnb-filter-cell">
-            <label className="airbnb-filter-label">{t.hero.guestsLabel}</label>
+            <label htmlFor="hero-guests" className="airbnb-filter-label">
+              {t.hero.guestsLabel}
+            </label>
             <Form.Select
+              id="hero-guests"
+              aria-label={t.hero.guestsLabel}
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
               className="airbnb-filter-select"
@@ -257,8 +279,12 @@ function HeroSection({
           <div className="airbnb-filter-divider d-none d-xl-block"></div>
 
           <div className="airbnb-filter-cell">
-            <label className="airbnb-filter-label">{t.hero.budgetLabel}</label>
+            <label htmlFor="hero-budget" className="airbnb-filter-label">
+              {t.hero.budgetLabel}
+            </label>
             <Form.Select
+              id="hero-budget"
+              aria-label={t.hero.budgetLabel}
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               className="airbnb-filter-select"

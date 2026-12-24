@@ -3172,9 +3172,25 @@ label[for="avatar-upload"]:hover i {
   }
 }
 
+@keyframes heroHeadlineLift {
+  0% {
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .hero-stagger {
   opacity: 0;
   animation: heroSlideUp 0.68s var(--airbnb-smooth) forwards;
+}
+
+/* Giữ H1 & ảnh Hero sơn ngay từ frame đầu để tối ưu chỉ số LCP trên Mobile */
+.hero-headline.hero-stagger,
+.hero-mosaic-grid.hero-stagger {
+  opacity: 1;
+  animation: heroHeadlineLift 0.45s var(--airbnb-smooth) both;
 }
 
 .hero-stagger-1 { animation-delay: 0.04s; }
