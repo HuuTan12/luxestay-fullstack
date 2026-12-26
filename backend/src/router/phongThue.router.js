@@ -5,14 +5,19 @@ import { checkValidate } from "../common/middleware/validate.middleware.js";
 import { uploadDiskStorage } from "../common/multer/local.multer.js";
 import { phongThueController } from "../controller/phongThue.controller.js";
 import { phongValidation } from "../validations/phongThue.validation.js";
+import { cachePublic } from "../common/helpers/cache.helper.js";
 
 const phongThueRouter = express.Router();
 
 // 1. Lấy tất cả phòng (Public)
-phongThueRouter.get("/", phongThueController.getAll);
+phongThueRouter.get("/",cachePublic(300), phongThueController.getAll);
 
 // 2. Lấy phòng theo vị trí (Đặt trước /:id)
-phongThueRouter.get("/lay-phong-theo-vi-tri", phongThueController.getByViTri);
+phongThueRouter.get(
+  "/lay-phong-theo-vi-tri",
+  cachePublic(60),
+  phongThueController.getByViTri,
+);
 
 // 3. Phân trang tìm kiếm phòng (Đặt trước /:id)
 phongThueRouter.get("/phan-trang-tim-kiem", phongThueController.getPaging);
@@ -41,7 +46,7 @@ phongThueRouter.post(
 );
 
 // 7. Lấy chi tiết phòng theo ID
-phongThueRouter.get("/:id", phongThueController.getById);
+phongThueRouter.get("/:id", cachePublic(60), phongThueController.getById);
 
 // 8. Thêm phòng mới (Chỉ ADMIN)
 phongThueRouter.post(

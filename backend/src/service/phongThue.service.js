@@ -1,5 +1,9 @@
 import elasticClient from "../common/elasticsearch/connect.elastic.js";
-import { getOrSetListCache } from "../common/helpers/cache.helper.js";
+import {
+  getOrSetCache,
+  getOrSetListCache,
+  invalidateCache,
+} from "../common/helpers/cache.helper.js";
 import {
   BadRequestException,
   NotFoundException,
@@ -9,12 +13,14 @@ import {
   ROUTING_KEYS,
   publishEvent,
 } from "../common/rabbitmq/connect.rabbitmq.js";
-import redis from "../common/redis/connect.redis.js";
 
 // Hằng số cấu hình Cache Redis & Elasticsearch Index
 const PHONG_CACHE_KEY = "phong:list";
 const PHONG_CACHE_TTL = 3600; // Lưu cache trong 1 tiếng (3600 giây)
+const PHONG_DETAIL_TTL = 1800; // Lưu cache chi tiết phòng 30 phút
 const ELASTIC_INDEX = "airbnb_phong"; // Tên index tìm kiếm trong Elasticsearch
+const roomDetailKey = (id) => `phong:detail:${Number(id)}`;
+const roomLocationKey = (maViTri) => `phong:vitri:${Number(maViTri)}`;
 
 export const phongThueService = {
   // 1. LẤY TẤT CẢ PHÒNG THUÊ (Áp dụng Cache-Aside Pattern với Redis fail-open)
@@ -33,40 +39,42 @@ export const phongThueService = {
   // 2. LẤY CHI TIẾT PHÒNG THEO ID
 
   async getById(id) {
-    const phong = await prisma.phong.findUnique({
-      where: {
-        id: Number(id),
-      },
-      include: {
-        viTri: true, // Lấy kèm chi tiết vị trí phòng tọa lạc
-      },
+    return getOrSetCache(roomDetailKey(id), PHONG_DETAIL_TTL, async () => {
+      const phong = await prisma.phong.findUnique({
+        where: {
+          id: Number(id),
+        },
+        include: {
+          viTri: true, // Lấy kèm chi tiết vị trí phòng tọa lạc
+        },
+      });
+
+      // Nếu không tìm thấy phòng -> trả về lỗi 404 (không lưu cache 404)
+      if (!phong) {
+        throw new NotFoundException(`Không tìm thấy phòng với ID: ${id}`);
+      }
+
+      return phong;
     });
-
-    // Nếu không tìm thấy phòng -> trả về lỗi 404
-    if (!phong) {
-      throw new NotFoundException(`Không tìm thấy phòng với ID: ${id}`);
-    }
-
-    return phong;
   },
 
   // =========================================================================
   // 3. LẤY DANH SÁCH PHÒNG THEO MÃ VỊ TRÍ (?maViTri=...)
   // =========================================================================
   async getByViTri(maViTri) {
-    // Lọc ra tất cả các phòng có maViTri khớp với vị trí khách bấm chọn
-    const listPhong = await prisma.phong.findMany({
-      where: {
-        maViTri: Number(maViTri),
-      },
-      include: {
-        viTri: true,
-      },
-      orderBy: {
-        id: "desc",
-      },
-    });
-    return listPhong;
+    return getOrSetListCache(roomLocationKey(maViTri), PHONG_CACHE_TTL, () =>
+      prisma.phong.findMany({
+        where: {
+          maViTri: Number(maViTri),
+        },
+        include: {
+          viTri: true,
+        },
+        orderBy: {
+          id: "desc",
+        },
+      }),
+    );
   },
 
   // =========================================================================
@@ -138,15 +146,18 @@ export const phongThueService = {
       },
     });
 
-    // Bước 3: Cache Invalidation - Xóa cache cũ trên Redis để người dùng thấy phòng mới
-    await redis.del(PHONG_CACHE_KEY);
+    // Bước 3: Cache Invalidation an toàn trên Redis
+    await invalidateCache(
+      PHONG_CACHE_KEY,
+      body.maViTri ? roomLocationKey(body.maViTri) : null,
+    );
 
     // Bước 4: Đẩy sự kiện đồng bộ Elasticsearch vào RabbitMQ (nếu tắt RabbitMQ thì fallback trực tiếp)
     const synced = await publishEvent(ROUTING_KEYS.ES_SYNC, {
       action: "UPSERT",
       phongId: newPhong.id,
     });
-    if (!synced) {
+    if (!synced && elasticClient) {
       try {
         await elasticClient.index({
           index: ELASTIC_INDEX,
@@ -173,7 +184,7 @@ export const phongThueService = {
   // =========================================================================
   async update(id, body) {
     // Kiểm tra xem phòng có tồn tại không trước khi sửa
-    await this.getById(id);
+    const existingPhong = await this.getById(id);
 
     // Nếu người dùng có thay đổi maViTri thì phải kiểm tra vị trí mới có hợp lệ không
     if (body.maViTri) {
@@ -193,15 +204,20 @@ export const phongThueService = {
       },
     });
 
-    // Xóa cache Redis cũ
-    await redis.del(PHONG_CACHE_KEY);
+    // Xóa cache Redis cũ (danh sách chung, chi tiết phòng, vị trí cũ/mới)
+    await invalidateCache(
+      PHONG_CACHE_KEY,
+      roomDetailKey(id),
+      existingPhong.maViTri ? roomLocationKey(existingPhong.maViTri) : null,
+      updatePhong.maViTri ? roomLocationKey(updatePhong.maViTri) : null,
+    );
 
     // Đẩy sự kiện cập nhật Elasticsearch vào RabbitMQ (fallback trực tiếp nếu tắt RabbitMQ)
     const synced = await publishEvent(ROUTING_KEYS.ES_SYNC, {
       action: "UPSERT",
       phongId: updatePhong.id,
     });
-    if (!synced) {
+    if (!synced && elasticClient) {
       try {
         await elasticClient.update({
           index: ELASTIC_INDEX,
@@ -224,7 +240,7 @@ export const phongThueService = {
   // 7. XÓA PHÒNG (Có kiểm tra ràng buộc nghiệp vụ với lịch đặt phòng)
   // =========================================================================
   async remove(id) {
-    await this.getById(id);
+    const existingPhong = await this.getById(id);
 
     // Nghiệp vụ bảo vệ: Kiểm tra xem phòng này có khách nào đang đặt không
     const countBooking = await prisma.datPhong.count({
@@ -242,14 +258,18 @@ export const phongThueService = {
     });
 
     // Xóa cache Redis
-    await redis.del(PHONG_CACHE_KEY);
+    await invalidateCache(
+      PHONG_CACHE_KEY,
+      roomDetailKey(id),
+      existingPhong.maViTri ? roomLocationKey(existingPhong.maViTri) : null,
+    );
 
     // Đẩy sự kiện xóa khỏi Elasticsearch vào RabbitMQ (fallback trực tiếp nếu tắt RabbitMQ)
     const synced = await publishEvent(ROUTING_KEYS.ES_SYNC, {
       action: "DELETE",
       phongId: Number(id),
     });
-    if (!synced) {
+    if (!synced && elasticClient) {
       try {
         await elasticClient.delete({
           index: ELASTIC_INDEX,
@@ -265,7 +285,7 @@ export const phongThueService = {
   // 8. CẬP NHẬT ẢNH CHO PHÒNG THUÊ
   // =========================================================================
   async uploadImage(id, filePath) {
-    await this.getById(id);
+    const existingPhong = await this.getById(id);
 
     const updated = await prisma.phong.update({
       where: { id: Number(id) },
@@ -273,7 +293,11 @@ export const phongThueService = {
     });
 
     // Xóa cache Redis để hiển thị ảnh mới
-    await redis.del(PHONG_CACHE_KEY);
+    await invalidateCache(
+      PHONG_CACHE_KEY,
+      roomDetailKey(id),
+      existingPhong.maViTri ? roomLocationKey(existingPhong.maViTri) : null,
+    );
     return updated;
   },
 
@@ -283,6 +307,10 @@ export const phongThueService = {
   async searchElastic(keyword) {
     // Nếu không truyền keyword thì trả về danh sách tất cả phòng bình thường
     if (!keyword) return this.getAll();
+    if (!elasticClient) {
+  const result = await this.getPage({ keyword, pageSize: 20 });
+  return result.data;
+}
 
     try {
       const response = await elasticClient.search({
@@ -326,6 +354,9 @@ export const phongThueService = {
   // 10. HÀM ĐỒNG BỘ TOÀN BỘ PHÒNG TỪ MYSQL SANG ELASTICSEARCH
   // =========================================================================
   async syncAllToElastic() {
+    if (!elasticClient) {
+  throw new BadRequestException("Elasticsearch chưa được cấu hình");
+}
     const listPhong = await prisma.phong.findMany({
       include: { viTri: true },
     });

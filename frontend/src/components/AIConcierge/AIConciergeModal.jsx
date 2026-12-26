@@ -131,7 +131,7 @@ function AIConciergeModal({ show, onHide }) {
                     <Card key={phong.id} className="trip-card-pro overflow-hidden">
                       <div className="d-flex align-items-center p-2 gap-3">
                         <img
-                          src={getImageUrl(phong.hinhAnh)}
+                          src={getImageUrl(phong.hinhAnh, undefined, 160)}
                           alt={phong.tenPhong}
                           className="rounded-3 object-fit-cover flex-shrink-0"
                           style={{ width: "64px", height: "64px" }}

@@ -1,10 +1,12 @@
-import { getOrSetListCache } from "../common/helpers/cache.helper.js";
+import {
+  getOrSetListCache,
+  invalidateCache,
+} from "../common/helpers/cache.helper.js";
 import {
   BadRequestException,
   NotFoundException,
 } from "../common/helpers/error.helpers.js";
 import prisma from "../common/prisma/connect.prisma.js";
-import redis from "../common/redis/connect.redis.js";
 
 const CACHE_TTL = 3600; // Thời gian lưu cache 1 giờ (3600 giây)
 const VI_TRI_CACHE_KEY = "vi_tri_list";
@@ -39,7 +41,7 @@ export const viTriService = {
     const newViTri = await prisma.viTri.create({
       data: body,
     });
-    await redis.del(VI_TRI_CACHE_KEY);
+    await invalidateCache(VI_TRI_CACHE_KEY, "phong:list");
     return newViTri;
   },
 
@@ -55,7 +57,11 @@ export const viTriService = {
       },
       data: body,
     });
-    await redis.del(VI_TRI_CACHE_KEY);
+    await invalidateCache(
+      VI_TRI_CACHE_KEY,
+      "phong:list",
+      `phong:vitri:${Number(id)}`,
+    );
     return updateViTri;
   },
   // 6. Xóa vị trí
@@ -73,7 +79,11 @@ export const viTriService = {
     await prisma.viTri.delete({
       where: { id: Number(id) },
     });
-    await redis.del(VI_TRI_CACHE_KEY);
+    await invalidateCache(
+      VI_TRI_CACHE_KEY,
+      "phong:list",
+      `phong:vitri:${Number(id)}`,
+    );
     return true;
   },
   // 7. Cập nhật hình ảnh vị trí
@@ -83,7 +93,11 @@ export const viTriService = {
       where: { id: Number(id) },
       data: { hinhAnh: filePath },
     });
-    await redis.del(VI_TRI_CACHE_KEY);
+    await invalidateCache(
+      VI_TRI_CACHE_KEY,
+      "phong:list",
+      `phong:vitri:${Number(id)}`,
+    );
     return updated;
   },
 

@@ -21,6 +21,7 @@ import {
 import { logger } from "./src/common/logger/logger.js";
 import prisma from "./src/common/prisma/connect.prisma.js";
 import redis from "./src/common/redis/connect.redis.js";
+import compression from "compression";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -47,6 +48,7 @@ app.use(
   })
 );
 
+app.use(compression())
 app.use(express.json());
 app.use(cookieParser());
 

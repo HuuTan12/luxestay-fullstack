@@ -51,9 +51,10 @@ const RoomCard = ({ phong }) => {
         {/* 1. KHUNG ẢNH PHÒNG */}
         <div className="card-room-img-wrapper shine-card mb-2 shadow-sm">
           <img
-            src={getImageUrl(phong.hinhAnh)}
+            src={getImageUrl(phong.hinhAnh, DEFAULT_ROOM_IMAGE, 600)}
             alt={phong.tenPhong}
             loading="lazy"
+            decoding="async"
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = DEFAULT_ROOM_IMAGE;
@@ -219,4 +220,4 @@ const RoomCard = ({ phong }) => {
   );
 };
 
-export default RoomCard;
+export default React.memo(RoomCard);

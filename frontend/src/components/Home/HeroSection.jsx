@@ -131,7 +131,7 @@ function HeroSection({
             <div className="hero-mosaic-grid hero-stagger hero-stagger-3">
               <div className="hero-mosaic-card tall shine-card float-slow">
                 <img
-                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=720&q=80"
+                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=720&q=75"
                   alt="Private Pool Villa"
                   width="720"
                   height="540"
@@ -157,7 +157,7 @@ function HeroSection({
 
               <div className="hero-mosaic-card short shine-card float-slow-delayed">
                 <img
-                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=520&q=75"
+                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=520&q=75"
                   alt="City Penthouse"
                   width="520"
                   height="360"
@@ -176,7 +176,7 @@ function HeroSection({
 
               <div className="hero-mosaic-card short shine-card float-slow">
                 <img
-                  src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=520&q=75"
+                  src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=520&q=75"
                   alt="Phu Quoc Oceanfront"
                   width="520"
                   height="360"

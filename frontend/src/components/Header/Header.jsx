@@ -444,7 +444,7 @@ const Header = () => {
                         className="search-suggest-item"
                       >
                         <img
-                          src={getImageUrl(room.hinhAnh)}
+                          src={getImageUrl(room.hinhAnh, undefined, 160)}
                           alt={room.tenPhong}
                           className="search-suggest-thumb"
                         />
@@ -941,7 +941,7 @@ const Header = () => {
                     className="flex-shrink-0"
                   >
                     <img
-                      src={getImageUrl(room.hinhAnh)}
+                      src={getImageUrl(room.hinhAnh, undefined, 160)}
                       alt={room.tenPhong}
                       className="rounded-3 object-fit-cover"
                       style={{ width: "78px", height: "72px" }}

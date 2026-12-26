@@ -13,6 +13,7 @@ import prisma from "../common/prisma/connect.prisma.js";
 import redis from "../common/redis/connect.redis.js";
 import elasticClient from "../common/elasticsearch/connect.elastic.js";
 import { checkRabbitHealth } from "../common/rabbitmq/connect.rabbitmq.js";
+import { RABBITMQ_URL } from "../common/constants/app.constants.js";
 export const rootRouter = express.Router();
 
 rootRouter.use("/auth", authRouter);
@@ -60,20 +61,24 @@ rootRouter.get("/health", async (req, res) => {
       }),
       2000
     ),
-    withTimeout(
-      elasticClient
-        .ping({}, { maxRetries: 0, requestTimeout: 800 })
-        .then((ok) => {
-          if (ok) services.elasticsearch = "up";
-        }),
-      1000
-    ),
-    withTimeout(
-      checkRabbitHealth().then((ok) => {
-        if (ok) services.rabbitmq = "up";
-      }),
-      1000
-    ),
+       elasticClient
+      ? withTimeout(
+          elasticClient
+            .ping({}, { maxRetries: 0, requestTimeout: 800 })
+            .then((ok) => {
+              if (ok) services.elasticsearch = "up";
+            }),
+          1000
+        )
+      : Promise.resolve(),
+    RABBITMQ_URL
+      ? withTimeout(
+          checkRabbitHealth().then((ok) => {
+            if (ok) services.rabbitmq = "up";
+          }),
+          1000
+        )
+      : Promise.resolve(),
   ]);
 
   const isHealthy = services.mysql === "up" && services.redis === "up";

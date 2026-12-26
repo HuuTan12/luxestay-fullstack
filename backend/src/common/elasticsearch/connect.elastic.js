@@ -3,13 +3,14 @@ import { ELASTICSEARCH_NODE } from "../constants/app.constants.js";
 
 const isTest = process.env.NODE_ENV === "test";
 
-const elasticClient = new Client({
+const elasticClient = ELASTICSEARCH_NODE
+  ? new Client({
   node: ELASTICSEARCH_NODE,
   maxRetries: isTest ? 0 : 1,
   requestTimeout: isTest ? 1000 : 3000,
-});
+}): null;
 
-if (!isTest) {
+if (elasticClient && !isTest) {
   try {
     const info = await elasticClient.info(
       {},

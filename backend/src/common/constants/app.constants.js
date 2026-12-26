@@ -13,10 +13,11 @@ export const REDIS_URL = process.env.REDIS_URL || "";
 export const REDIS_HOST = process.env.REDIS_HOST || "127.0.0.1";
 export const REDIS_PORT = Number(process.env.REDIS_PORT) || 6379;
 export const REDIS_PASSWORD = process.env.REDIS_PASSWORD || undefined;
+const isProd = process.env.NODE_ENV === "production";
 
 // Elasticsearch
 export const ELASTICSEARCH_NODE =
-  process.env.ELASTICSEARCH_NODE || "http://127.0.0.1:9200";
+  process.env.ELASTICSEARCH_NODE || (isProd ? "" : "http://127.0.0.1:9200");
 
 // JWT Secret Key & Thời hạn
 export const ACCESS_TOKEN_SECRET =
@@ -54,7 +55,7 @@ export const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 
 export const RABBITMQ_URL =
-  process.env.RABBITMQ_URL || "amqp://guest:guest@localhost:5672";
+  process.env.RABBITMQ_URL || (isProd ? "" : "amqp://guest:guest@localhost:5672");
 export const BOOKING_HOLD_MINUTES =
   Number(process.env.BOOKING_HOLD_MINUTES) || 15;
 
@@ -67,7 +68,7 @@ export const CORS_ORIGINS = (
   process.env.CORS_ORIGINS || "http://localhost:3000,http://localhost:5173"
 )
   .split(",")
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 //token bảo vệ endpoint trên production

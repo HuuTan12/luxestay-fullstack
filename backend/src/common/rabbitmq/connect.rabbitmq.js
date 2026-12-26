@@ -66,6 +66,7 @@ async function setupTopology(ch) {
 }
 
 export async function getRabbitChannel() {
+   if (!RABBITMQ_URL) return null;
   if (channel) return channel;
   if (connectingPromise) return connectingPromise;
 

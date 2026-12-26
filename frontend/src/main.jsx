@@ -7,10 +7,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 // 2. Nhúng bộ icon của Bootstrap
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-// 3. JavaScript của Bootstrap (hỗ trợ Modal & Dropdown)
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-// 4. Stylesheet chính của LuxeStay
+// 3. Stylesheet chính của LuxeStay (UI tương tác dùng react-bootstrap)
 import "./index.css";
 
 // 5. Component gốc của ứng dụng

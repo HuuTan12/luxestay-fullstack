@@ -66,7 +66,7 @@ model Phong {
   createdAt DateTime   @default(now()) @map("created_at")
   updatedAt DateTime   @updatedAt @map("updated_at")
 
-  @@index([maViTri])
+  @@index([maViTri,giaTien])
   @@map("Phong")
 }
 
@@ -89,7 +89,7 @@ model DatPhong {
   maGiamGia    String?   @map("ma_giam_gia") @db.VarChar(50)
   tienGiam     Int       @default(0) @map("tien_giam")
 
-  @@index([maPhong])
+  @@index([maPhong,trangThai,ngayDen,ngayDi])
   @@index([maNguoiDung])
   @@map("DatPhong")
 }
